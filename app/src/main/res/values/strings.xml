@@ -1,3 +1,20 @@
 <resources>
-    <string name="app_name">Dine Bizaad</string>
+    <string name="app_name">DineBizaad</string>
+    <string name="toolbar_title">Din4 Bizaad</string>
+    <string name="navajo_flag_description">Navajo Flag</string>
+    <string name="settings_description">Settings</string>
+
+    <!-- Category titles -->
+    <string name="category_alphabets">Alphabets</string>
+    <string name="category_consonants">Consonants</string>
+    <string name="category_vowels">Vowels</string>
+    <string name="category_numbers">Numbers</string>
+    <string name="category_colors">Colors</string>
+
+    <!-- Category descriptions -->
+    <string name="category_alphabets_desc">Learn Navajo alphabet</string>
+    <string name="category_consonants_desc">Practice consonant sounds</string>
+    <string name="category_vowels_desc">Master vowel pronunciation</string>
+    <string name="category_numbers_desc">Count in Navajo</string>
+    <string name="category_colors_desc">Learn color words</string>
 </resources>
