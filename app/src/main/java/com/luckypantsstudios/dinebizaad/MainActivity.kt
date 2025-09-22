@@ -43,9 +43,18 @@ private fun MainScreen() {
     }
 }
 
-@Preview(showBackground = true)
+//@Preview(showBackground = true)
+//@Composable
+//fun AppPreview() {
+//    DineBizaadTheme {
+//        MainScreen()
+//    }
+//}
+
+@Preview(showBackground = true,
+        uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)
 @Composable
-fun AppPreview() {
+fun AppPreviewDark() {
     DineBizaadTheme {
         MainScreen()
     }
