@@ -52,7 +52,6 @@ fun MainToolbar() {
                     Icon(
                         imageVector = Icons.Default.Settings,
                         contentDescription = stringResource(R.string.settings_description),
-                        tint = Color.White
                     )
                 }
             }

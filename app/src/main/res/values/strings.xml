@@ -20,7 +20,7 @@
 
     <!-- Category Icon Strings -->
     <string name="category_alphabets_icon">ABC</string>
-    <string name="category_consonants_icon">CH\'</string>
+    <string name="category_consonants_icon">"CH'"</string>
     <string name="category_vowels_icon">Á</string>
     <string name="category_numbers_icon">123</string>
 </resources>
