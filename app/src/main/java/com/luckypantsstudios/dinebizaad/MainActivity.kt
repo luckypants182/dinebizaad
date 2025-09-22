@@ -11,6 +11,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import com.luckypantsstudios.dinebizaad.ui.components.AppBackground
 import com.luckypantsstudios.dinebizaad.ui.components.MainToolbar
 import com.luckypantsstudios.dinebizaad.ui.components.CategoryList
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
@@ -29,16 +30,16 @@ class MainActivity : ComponentActivity() {
 
 @Composable
 private fun MainScreen() {
-    Scaffold(
-        modifier = Modifier
-            .fillMaxSize(),
-//          .windowInsetsPadding(WindowInsets.systemBars),
-        topBar = { MainToolbar() },
-    ) { innerPadding ->
-        Column(
-            modifier = Modifier.padding(innerPadding)
-        ) {
-            CategoryList()
+    AppBackground {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            topBar = { MainToolbar() },
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier.padding(innerPadding)
+            ) {
+                CategoryList()
+            }
         }
     }
 }
