@@ -1,6 +1,7 @@
 package com.luckypantsstudios.dinebizaad.ui.components
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -27,6 +28,7 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.navigation.NavController
 import com.luckypantsstudios.dinebizaad.data.Category
 import com.luckypantsstudios.dinebizaad.data.CategoryDataProvider
 import com.luckypantsstudios.dinebizaad.ui.theme.AppFonts
@@ -34,7 +36,9 @@ import com.luckypantsstudios.dinebizaad.ui.theme.DarkBlue
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @Composable
-fun CategoryList() {
+fun CategoryList(
+    onCategoryClick: (Category) -> Unit = {}
+) {
     val categories = CategoryDataProvider.getCategories()
 
     LazyColumn(
@@ -44,9 +48,12 @@ fun CategoryList() {
     ) {
         items(categories, key = { it.id }) { category ->
             Card(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .clickable {
+                        onCategoryClick(category)
+                    },
                 colors = CardDefaults.cardColors(
-
                     containerColor = Color.Transparent
                 )
             ) {
@@ -111,14 +118,6 @@ private fun CategoryContent(category: Category) {
         }
     }
 }
-
-//@Preview(showBackground = true)
-//@Composable
-//fun CategoryListPreview() {
-//    DineBizaadTheme {
-//        CategoryList()
-//    }
-//}
 
 @Preview(showBackground = true,
     uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)

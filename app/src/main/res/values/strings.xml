@@ -3,6 +3,7 @@
     <string name="toolbar_title">Din4 Bizaad</string>
     <string name="navajo_flag_description">Navajo Flag</string>
     <string name="settings_description">Settings</string>
+    <string name="back_button_description">Back</string>
 
     <!-- Category titles -->
     <string name="category_alphabets">Alphabets</string>
@@ -23,4 +24,7 @@
     <string name="category_consonants_icon">"CH'"</string>
     <string name="category_vowels_icon">Á</string>
     <string name="category_numbers_icon">123</string>
+
+    <!-- Alphabets View Strings -->
+    <string name="alphabets_view_title">Alphabets</string>
 </resources>
