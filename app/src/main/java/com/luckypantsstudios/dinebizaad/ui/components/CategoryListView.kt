@@ -28,7 +28,6 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.navigation.NavController
 import com.luckypantsstudios.dinebizaad.data.Category
 import com.luckypantsstudios.dinebizaad.data.CategoryDataProvider
 import com.luckypantsstudios.dinebizaad.ui.theme.AppFonts
@@ -36,7 +35,7 @@ import com.luckypantsstudios.dinebizaad.ui.theme.DarkBlue
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @Composable
-fun CategoryList(
+fun CategoryListView(
     onCategoryClick: (Category) -> Unit = {}
 ) {
     val categories = CategoryDataProvider.getCategories()
@@ -72,7 +71,6 @@ fun CategoryList(
 
 @Composable
 private fun CategoryIcon(category: Category) {
-
     Box(
         modifier = Modifier
             .width(40.dp)
@@ -124,6 +122,6 @@ private fun CategoryContent(category: Category) {
 @Composable
 fun CategoryListDarkPreview() {
     DineBizaadTheme {
-        CategoryList()
+        CategoryListView()
     }
 }

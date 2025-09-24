@@ -24,7 +24,7 @@ fun MainView(
             Column(
                 modifier = Modifier.padding(innerPadding)
             ) {
-                CategoryList { category ->
+                CategoryListView { category ->
                     if (category.id == 1) {
                         navController.navigate(AlphabetsView)
                     }

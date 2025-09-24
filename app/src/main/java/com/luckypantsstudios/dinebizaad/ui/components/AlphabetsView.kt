@@ -20,24 +20,28 @@ fun AlphabetsView(
     AppBackground {
         Scaffold(
             modifier = Modifier.fillMaxSize(),
-            topBar = { Toolbar(
-                title = stringResource(R.string.alphabets_view_title),
-                onBackClick = {
-                    navController.popBackStack()
-                }
-            ) }
+            topBar = {
+                Toolbar(
+                    title = stringResource(R.string.alphabets_view_title),
+                    onBackClick = {
+                        navController.popBackStack()
+                    }
+                )
+            }
         ) { innerPadding ->
             Column(
                 modifier = Modifier.padding(innerPadding)
             ) {
-
+                AlphabetsListView()
             }
         }
     }
 }
 
-@Preview(showBackground = true,
-    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)
+@Preview(
+    showBackground = true,
+    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES
+)
 @Composable
 fun AlphabetViewPreviewDark() {
     DineBizaadTheme {
