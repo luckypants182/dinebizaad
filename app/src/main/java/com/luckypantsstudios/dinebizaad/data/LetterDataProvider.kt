@@ -2,6 +2,7 @@ package com.luckypantsstudios.dinebizaad.data
 
 import androidx.compose.runtime.Composable
 import com.luckypantsstudios.dinebizaad.R
+import com.luckypantsstudios.dinebizaad.data.enums.LetterType
 
 object LetterDataProvider {
     @Composable

@@ -1,5 +1,6 @@
-package com.luckypantsstudios.dinebizaad.ui.components
+package com.luckypantsstudios.dinebizaad.ui.components.Alphabet
 
+import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
@@ -11,6 +12,8 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.luckypantsstudios.dinebizaad.R
+import com.luckypantsstudios.dinebizaad.ui.components.shared.AppBackground
+import com.luckypantsstudios.dinebizaad.ui.components.shared.Toolbar
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @Composable
@@ -40,7 +43,7 @@ fun AlphabetsView(
 
 @Preview(
     showBackground = true,
-    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES
+    uiMode = Configuration.UI_MODE_NIGHT_YES
 )
 @Composable
 fun AlphabetViewPreviewDark() {
