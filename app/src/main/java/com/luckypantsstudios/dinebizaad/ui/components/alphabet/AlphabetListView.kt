@@ -1,0 +1,58 @@
+package com.luckypantsstudios.dinebizaad.ui.components.alphabet
+
+import android.content.res.Configuration
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.lazy.grid.GridCells
+import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.items
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
+import com.luckypantsstudios.dinebizaad.data.LetterDataProvider
+import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
+
+@Composable
+fun AlphabetsListView() {
+    val alphabets = LetterDataProvider.getAlphabets()
+    var playingLetterId by remember { mutableStateOf<Int?>(null) }
+
+    LazyVerticalGrid(
+        columns = GridCells.Fixed(3),
+        modifier = Modifier
+            .padding(16.dp)
+            .fillMaxSize(),
+        horizontalArrangement = Arrangement.spacedBy(16.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
+        items(alphabets) { alphabet ->
+            AlphabetCard(
+                alphabet = alphabet,
+                isPlaying = playingLetterId == alphabet.id,
+                onPlayClicked = { letterId ->
+                    playingLetterId = letterId
+                },
+                onPlayCompleted = {
+                    playingLetterId = null
+                }
+            )
+        }
+    }
+}
+
+@Preview(
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+fun AlphabetListViewPreviewDark() {
+    DineBizaadTheme {
+        AlphabetsListView()
+    }
+}

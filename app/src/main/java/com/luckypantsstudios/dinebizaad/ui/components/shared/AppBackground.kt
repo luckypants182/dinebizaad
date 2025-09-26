@@ -1,6 +1,7 @@
-package com.luckypantsstudios.dinebizaad.ui.components
+package com.luckypantsstudios.dinebizaad.ui.components.shared
 
 import android.annotation.SuppressLint
+import android.content.res.Configuration
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxWithConstraints
@@ -51,7 +52,7 @@ fun AppBackground(content: @Composable () -> Unit) {
 }
 
 @Preview(showBackground = true,
-    uiMode = android.content.res.Configuration.UI_MODE_NIGHT_YES)
+    uiMode = Configuration.UI_MODE_NIGHT_YES)
 @Composable
 fun AppPreviewDark() {
     DineBizaadTheme {
