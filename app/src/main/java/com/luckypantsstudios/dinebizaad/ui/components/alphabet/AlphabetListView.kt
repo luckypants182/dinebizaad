@@ -1,4 +1,4 @@
-package com.luckypantsstudios.dinebizaad.ui.components.Alphabet
+package com.luckypantsstudios.dinebizaad.ui.components.alphabet
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement

@@ -1,37 +1,33 @@
-package com.luckypantsstudios.dinebizaad.ui.components.Alphabet
+package com.luckypantsstudios.dinebizaad.ui.components.alphabet
 
 import android.content.res.Configuration
 import android.media.MediaPlayer
-import androidx.compose.animation.core.animateFloatAsState
+import android.util.Log
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.scale
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.luckypantsstudios.dinebizaad.R
 import com.luckypantsstudios.dinebizaad.data.Letter
 import com.luckypantsstudios.dinebizaad.data.enums.LetterType
 import com.luckypantsstudios.dinebizaad.ui.theme.AppFonts
+import com.luckypantsstudios.dinebizaad.ui.theme.DarkBlue
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @Composable
@@ -42,18 +38,45 @@ fun AlphabetCard(
     onPlayCompleted: () -> Unit
 ) {
     val context = LocalContext.current
-    val scale by animateFloatAsState(
-        targetValue = if (isPlaying) 1.3f else 1f,
-        label = "PlayButtonScale"
-    )
 
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .height(100.dp),
+            .height(100.dp)
+            .clickable(
+                indication = null,
+                interactionSource = remember { MutableInteractionSource() }
+            ){
+                alphabet.femaleVoice?.let { soundId ->
+                    try {
+                        onPlayClicked(alphabet.id)
+                        val mediaPlayer = MediaPlayer.create(context, soundId)
+                        if (mediaPlayer == null) {
+                            onPlayCompleted()
+                            return@let
+                        }
+                        mediaPlayer.setOnCompletionListener { mp ->
+                            mp.release()
+                            onPlayCompleted()
+                        }
+                        mediaPlayer.setOnErrorListener { mp: MediaPlayer, what: Int, extra: Int ->
+                            mp.release()
+                            onPlayCompleted()
+                            true
+                        }
+                        mediaPlayer.start()
+                    } catch (e: Exception) {
+                        Log.e("AlphabetCard", "Error playing sound: ${e.message}")
+                        onPlayCompleted()
+                    }
+                }
+            },
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
         colors = CardDefaults.cardColors(
-            containerColor = MaterialTheme.colorScheme.primary
+            containerColor = if (isPlaying)
+                MaterialTheme.colorScheme.primary
+            else
+                DarkBlue
         )
     ) {
         Column(
@@ -64,23 +87,6 @@ fun AlphabetCard(
             verticalArrangement = Arrangement.Center
         ) {
             AlphabetText(text = alphabet.navajoLetter)
-            Spacer(modifier = Modifier.size(5.dp))
-            PlayButton(
-                scale = scale,
-                onClick = {
-                    alphabet.femaleVoice?.let { soundId ->
-                        onPlayClicked(alphabet.id)
-                        val mediaPlayer = MediaPlayer.create(context, soundId)
-                        mediaPlayer?.apply {
-                            setOnCompletionListener {
-                                it.release()
-                                onPlayCompleted()
-                            }
-                            start()
-                        }
-                    }
-                }
-            )
         }
     }
 }
@@ -96,21 +102,6 @@ fun AlphabetText(text: String) {
     )
 }
 
-@Composable
-fun PlayButton(
-    scale: Float,
-    onClick: () -> Unit
-) {
-    Icon(
-        painter = painterResource(id = R.drawable.outline_play_circle_24),
-        contentDescription = "Play audio",
-        tint = Color.White,
-        modifier = Modifier
-            .size(24.dp)
-            .scale(scale)
-            .clickable { onClick() }
-    )
-}
 
 @Preview(
     showBackground = true,

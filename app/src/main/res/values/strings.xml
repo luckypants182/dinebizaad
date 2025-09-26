@@ -27,4 +27,5 @@
 
     <!-- Alphabets View Strings -->
     <string name="alphabets_view_title">Alphabets</string>
+    <string name="audio_button_description">Play Audio</string>
 </resources>
