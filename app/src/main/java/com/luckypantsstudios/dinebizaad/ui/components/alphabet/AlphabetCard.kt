@@ -46,7 +46,7 @@ fun AlphabetCard(
             .clickable(
                 indication = null,
                 interactionSource = remember { MutableInteractionSource() }
-            ){
+            ) {
                 alphabet.femaleVoice?.let { soundId ->
                     try {
                         onPlayClicked(alphabet.id)

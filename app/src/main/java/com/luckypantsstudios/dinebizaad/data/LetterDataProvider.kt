@@ -5,7 +5,6 @@ import com.luckypantsstudios.dinebizaad.R
 import com.luckypantsstudios.dinebizaad.data.enums.LetterType
 
 object LetterDataProvider {
-    @Composable
     fun getAlphabets() = listOf(
         Letter(1, "a", null, R.raw.letter_a_sound, LetterType.VOWEL),
         Letter(2, "b", null, null, LetterType.CONSONANT),
