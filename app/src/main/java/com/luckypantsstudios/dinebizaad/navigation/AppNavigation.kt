@@ -1,10 +1,13 @@
 package com.luckypantsstudios.dinebizaad.navigation
 
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.res.stringResource
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
-import com.luckypantsstudios.dinebizaad.ui.components.alphabet.AlphabetsView
+import com.luckypantsstudios.dinebizaad.R
+import com.luckypantsstudios.dinebizaad.data.LetterDataProvider
+import com.luckypantsstudios.dinebizaad.ui.components.letter.LettersView
 import com.luckypantsstudios.dinebizaad.ui.components.MainView
 
 @Composable
@@ -18,7 +21,18 @@ fun AppNavigation() {
             MainView(navController = navController)
         }
         composable<AlphabetsView> {
-            AlphabetsView(navController = navController)
+            LettersView(
+                navController = navController,
+                title = stringResource(R.string.alphabets_view_title),
+                letters = LetterDataProvider.getAlphabets()
+            )
+        }
+        composable<ConsonantsView> {
+            LettersView(
+                navController = navController,
+                title = stringResource(R.string.consonants_view_title),
+                letters = LetterDataProvider.getConsonants()
+            )
         }
     }
 }

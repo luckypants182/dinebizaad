@@ -1,9 +1,10 @@
 package com.luckypantsstudios.dinebizaad.data
 
 import androidx.annotation.DrawableRes
+import com.luckypantsstudios.dinebizaad.data.enums.CategoryType
 
 data class Category(
-    val id: Int,
+    val categoryType: CategoryType,
     val title: String,
     val description: String? = null,
     val iconString: String? = null,

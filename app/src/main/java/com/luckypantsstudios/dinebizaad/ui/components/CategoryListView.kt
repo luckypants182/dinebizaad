@@ -45,7 +45,7 @@ fun CategoryListView(
             .fillMaxSize(),
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        items(categories, key = { it.id }) { category ->
+        items(categories) { category ->
             Card(
                 modifier = Modifier
                     .fillMaxWidth()

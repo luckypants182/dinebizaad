@@ -1,4 +1,4 @@
-package com.luckypantsstudios.dinebizaad.ui.components.alphabet
+package com.luckypantsstudios.dinebizaad.ui.components.letter
 
 import android.content.res.Configuration
 import android.media.MediaPlayer
@@ -31,8 +31,8 @@ import com.luckypantsstudios.dinebizaad.ui.theme.DarkBlue
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @Composable
-fun AlphabetCard(
-    alphabet: Letter,
+fun LetterCard(
+    letter: Letter,
     isPlaying: Boolean,
     onPlayClicked: (Int) -> Unit,
     onPlayCompleted: () -> Unit
@@ -47,9 +47,9 @@ fun AlphabetCard(
                 indication = null,
                 interactionSource = remember { MutableInteractionSource() }
             ) {
-                alphabet.femaleVoice?.let { soundId ->
+                letter.femaleVoice?.let { soundId ->
                     try {
-                        onPlayClicked(alphabet.id)
+                        onPlayClicked(letter.id)
                         val mediaPlayer = MediaPlayer.create(context, soundId)
                         if (mediaPlayer == null) {
                             onPlayCompleted()
@@ -86,13 +86,13 @@ fun AlphabetCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.Center
         ) {
-            AlphabetText(text = alphabet.navajoLetter)
+            LetterText(text = letter.navajoLetter)
         }
     }
 }
 
 @Composable
-fun AlphabetText(text: String) {
+fun LetterText(text: String) {
     Text(
         text = text,
         fontFamily = AppFonts.VerdanaNavajo,
@@ -103,15 +103,16 @@ fun AlphabetText(text: String) {
 }
 
 
+
 @Preview(
     showBackground = true,
     uiMode = Configuration.UI_MODE_NIGHT_YES
 )
 @Composable
-fun AlphabetCardViewPreviewDark() {
+fun LetterCardViewPreviewDark() {
     DineBizaadTheme {
         val letter = Letter(id = 1, navajoLetter = "a", null, null, LetterType.VOWEL)
-        AlphabetCard(alphabet = letter,
+        LetterCard(letter = letter,
             isPlaying = false,
             onPlayClicked = {},
             onPlayCompleted = {}

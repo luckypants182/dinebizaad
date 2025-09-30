@@ -7,3 +7,6 @@ object MainView
 
 @Serializable
 object AlphabetsView
+
+@Serializable
+object ConsonantsView
