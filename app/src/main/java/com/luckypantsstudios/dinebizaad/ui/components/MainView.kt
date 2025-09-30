@@ -12,6 +12,7 @@ import androidx.navigation.compose.rememberNavController
 import com.luckypantsstudios.dinebizaad.data.enums.CategoryType
 import com.luckypantsstudios.dinebizaad.navigation.AlphabetsView
 import com.luckypantsstudios.dinebizaad.navigation.ConsonantsView
+import com.luckypantsstudios.dinebizaad.navigation.VowelsView
 import com.luckypantsstudios.dinebizaad.ui.components.shared.AppBackground
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
@@ -33,6 +34,9 @@ fun MainView(
                     }
                     if (category.categoryType == CategoryType.CONSONANTS) {
                         navController.navigate(ConsonantsView)
+                    }
+                    if (category.categoryType == CategoryType.VOWELS) {
+                        navController.navigate(VowelsView)
                     }
                 }
             }
