@@ -28,4 +28,7 @@
     <!-- Alphabets View Strings -->
     <string name="alphabets_view_title">Alphabets</string>
     <string name="audio_button_description">Play Audio</string>
+
+    <!-- Consonants View Strings -->
+    <string name="consonants_view_title">Consonants</string>
 </resources>

@@ -1,9 +1,7 @@
 package com.luckypantsstudios.dinebizaad.data
 
-import androidx.compose.runtime.Composable
 import com.luckypantsstudios.dinebizaad.R
 import com.luckypantsstudios.dinebizaad.data.enums.LetterType
-
 object LetterDataProvider {
     fun getAlphabets() = listOf(
         Letter(1, "a", null, R.raw.letter_a_sound, LetterType.VOWEL),
@@ -26,7 +24,7 @@ object LetterDataProvider {
         Letter(18, "l", null, null, LetterType.CONSONANT),
         Letter(19, "[", null, null, LetterType.CONSONANT),
         Letter(20, "m", null, null, LetterType.CONSONANT),
-        Letter(21, "n", null, null, LetterType.CONSONANT),
+        Letter(21, "n", null, null, LetterType.CONSONANT), // might need to add another n letter
         Letter(22, "o", null, null, LetterType.VOWEL),
         Letter(23, "s", null, null, LetterType.CONSONANT),
         Letter(24, "sh", null, null, LetterType.CONSONANT),
@@ -42,4 +40,6 @@ object LetterDataProvider {
         Letter(34, "z", null, null, LetterType.CONSONANT),
         Letter(35, "zh", null, null, LetterType.CONSONANT)
     )
+
+    fun getConsonants() = getAlphabets().filter { it.letterType == LetterType.CONSONANT }
 }
