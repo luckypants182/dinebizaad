@@ -24,12 +24,12 @@ fun LettersListView(letters: List<Letter>) {
     var playingLetterId by remember { mutableStateOf<Int?>(null) }
 
     LazyVerticalGrid(
-        columns = GridCells.Fixed(3),
+        columns = GridCells.Fixed(4),
         modifier = Modifier
-            .padding(16.dp)
+            .padding(10.dp)
             .fillMaxSize(),
-        horizontalArrangement = Arrangement.spacedBy(16.dp),
-        verticalArrangement = Arrangement.spacedBy(16.dp)
+        horizontalArrangement = Arrangement.spacedBy(10.dp),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
         items(letters) { letter ->
             LetterCard(

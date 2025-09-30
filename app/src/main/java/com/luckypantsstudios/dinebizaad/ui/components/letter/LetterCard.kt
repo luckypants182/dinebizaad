@@ -66,7 +66,7 @@ fun LetterCard(
                         }
                         mediaPlayer.start()
                     } catch (e: Exception) {
-                        Log.e("AlphabetCard", "Error playing sound: ${e.message}")
+                        Log.e("LetterCard", "Error playing sound: ${e.message}")
                         onPlayCompleted()
                     }
                 }
@@ -95,8 +95,8 @@ fun LetterCard(
 fun LetterText(text: String) {
     Text(
         text = text,
-        fontFamily = AppFonts.VerdanaNavajo,
-        style = MaterialTheme.typography.headlineMedium,
+        fontFamily = AppFonts.TimesNewRomanNavajo,
+        style = MaterialTheme.typography.displaySmall,
         color = Color.White,
         textAlign = TextAlign.Center,
     )

@@ -34,5 +34,12 @@ fun AppNavigation() {
                 letters = LetterDataProvider.getConsonants()
             )
         }
+        composable<VowelsView> {
+            LettersView(
+                navController = navController,
+                title = stringResource(R.string.vowels_view_title),
+                letters = LetterDataProvider.getVowels()
+            )
+        }
     }
 }

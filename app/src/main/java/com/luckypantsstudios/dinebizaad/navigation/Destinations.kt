@@ -10,3 +10,6 @@ object AlphabetsView
 
 @Serializable
 object ConsonantsView
+
+@Serializable
+object VowelsView
