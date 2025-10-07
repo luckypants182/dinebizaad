@@ -1,5 +1,6 @@
 package com.luckypantsstudios.dinebizaad.data
 
+import androidx.annotation.DrawableRes
 import com.luckypantsstudios.dinebizaad.data.enums.LetterType
 
 data class Letter(
@@ -9,5 +10,6 @@ data class Letter(
     val femaleVoice: Int? = null,
     val letterType: LetterType,
     val navajoWord: String? = null,
-    val englishWord: String? = null
+    val englishWord: String? = null,
+    @DrawableRes val imageResource: Int? = null
 )

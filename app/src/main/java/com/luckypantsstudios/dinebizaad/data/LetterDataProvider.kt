@@ -1,10 +1,11 @@
 package com.luckypantsstudios.dinebizaad.data
 
+import androidx.compose.foundation.shape.RoundedCornerShape
 import com.luckypantsstudios.dinebizaad.R
 import com.luckypantsstudios.dinebizaad.data.enums.LetterType
 object LetterDataProvider {
     fun getAlphabets() = listOf(
-        Letter(1, "a", null, R.raw.letter_a_sound, LetterType.VOWEL, "ashkii", "boy"),
+        Letter(1, "a", null, R.raw.letter_a_sound, LetterType.VOWEL),
         Letter(2, "b", null, null, LetterType.CONSONANT),
         Letter(3, "ch", null, null, LetterType.CONSONANT),
         Letter(4, "ch'", null, null, LetterType.CONSONANT),
@@ -120,7 +121,7 @@ object LetterDataProvider {
         Letter(28, "--", null, null, LetterType.VOWEL),
 
         // long high nasal
-        Letter(29, "33", null, null, LetterType.VOWEL),
+        Letter(29, "33", null, null, LetterType.VOWEL, "naad33'", "corn", R.drawable.corn),
         Letter(30, "66", null, null, LetterType.VOWEL),
         Letter(31, "99", null, null, LetterType.VOWEL),
         Letter(32, "==", null, null, LetterType.VOWEL),

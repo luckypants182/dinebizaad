@@ -3,15 +3,21 @@ package com.luckypantsstudios.dinebizaad.ui.components.flashcard
 import android.content.res.Configuration
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -32,70 +38,126 @@ import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 @Composable
 fun Flashcard(
     letter: Letter,
+    onPreviousClick: () -> Unit,
+    onNextClick: () -> Unit
 ) {
-    Card(
-        modifier = Modifier
-            .fillMaxSize(),
-        colors = CardDefaults.cardColors(
-            containerColor = Color.Transparent
-        )
-    ){
-        Column(
+    Column(
+        modifier = Modifier.fillMaxWidth(),
+        verticalArrangement = Arrangement.spacedBy(10.dp)
+    ) {
+        Card(
             modifier = Modifier
-                .fillMaxSize(),
-            horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically)
+                .height(500.dp),
+            colors = CardDefaults.cardColors(
+                MaterialTheme.colorScheme.secondary
+            )
         ) {
-            Row(
-                verticalAlignment = Alignment.CenterVertically,
-                horizontalArrangement = Arrangement.Center
+            Column(
+                modifier = Modifier
+                    .fillMaxSize(),
+                verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
+                horizontalAlignment = Alignment.CenterHorizontally
             ) {
-                Text(
-                    text = letter.navajoLetter,
-                    fontFamily = AppFonts.TimesNewRomanNavajo,
-                    fontSize = 165.sp,
-                )
-                Box(
-                    modifier = Modifier
-                        .size(40.dp)
-                        .background(
-                            color = Color.White,
-                            shape = CircleShape
-                        ),
-                    contentAlignment = Alignment.Center
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.Center
                 ) {
-                    Image(
-                        painter = painterResource(R.drawable.outline_volume_up_24),
-                        contentDescription = null,
+                    Text(
+                        text = letter.navajoLetter,
+                        fontFamily = AppFonts.TimesNewRomanNavajo,
+                        fontSize = 165.sp,
+                        color = Color.White,
+                        modifier = Modifier.padding(end = 10.dp)
+                    )
+                    Box(
                         modifier = Modifier
-                            .size(35.dp),
-                        colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.primary)
+                            .size(40.dp)
+                            .background(
+                                color = Color.White,
+                                shape = CircleShape
+                            ),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Image(
+                            painter = painterResource(R.drawable.outline_volume_up_24),
+                            contentDescription = null,
+                            modifier = Modifier
+                                .size(35.dp),
+                            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary)
+                        )
+                    }
+                }
+
+                letter.navajoWord?.let {
+                    Text(
+                        text = it,
+                        fontFamily = AppFonts.TimesNewRomanNavajo,
+                        fontSize = 50.sp,
+                        color = Color.White
+                    )
+                }
+
+                letter.englishWord?.let {
+                    Text(
+                        text = it,
+                        fontFamily = AppFonts.TimesNewRomanNavajo,
+                        fontSize = 30.sp,
+                        color = Color.White
+                    )
+                }
+
+                letter.imageResource?.let {
+                    Image(
+                        painter = painterResource(it),
+                        contentDescription = "corn",
+                        modifier = Modifier
+                            .size(250.dp)
                     )
                 }
             }
+        }
 
-            letter.navajoWord?.let {
-                Text(
-                    text = it,
-                    fontFamily = AppFonts.TimesNewRomanNavajo,
-                    fontSize = 50.sp,
-                )
-            }
-
-            letter.englishWord?.let {
-                Text(
-                    text = it,
-                    fontFamily = AppFonts.TimesNewRomanNavajo,
-                    fontSize = 30.sp
-                )
-            }
-
-            Image(
-                painter = painterResource(R.drawable.corn),
-                contentDescription = "corn",
+        Row(
+            modifier = Modifier.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(15.dp)
+        ) {
+            Box(
                 modifier = Modifier
-                    .size(250.dp)
-            )
+                    .height(45.dp)
+                    .weight(1f)
+                    .background(
+                        color = MaterialTheme.colorScheme.secondary,
+                        shape = RoundedCornerShape(8.dp)
+                    )
+                    .clickable { onPreviousClick() },
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.outline_arrow_back_ios_new_24),
+                    contentDescription = "Previous",
+                    tint = Color.White,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
+
+            Box(
+                modifier = Modifier
+                    .height(45.dp)
+                    .weight(1f)
+                    .background(
+                        color = MaterialTheme.colorScheme.secondary,
+                        shape = RoundedCornerShape(8.dp)
+                    )
+                    .clickable { onNextClick() },
+                contentAlignment = Alignment.Center
+            ) {
+                Icon(
+                    painter = painterResource(id = R.drawable.outline_arrow_forward_ios_24),
+                    contentDescription = "Next",
+                    tint = Color.White,
+                    modifier = Modifier.size(24.dp)
+                )
+            }
         }
     }
 }
@@ -109,6 +171,10 @@ fun Flashcard(
 fun FlashcardPreviewDark() {
     DineBizaadTheme {
         val letter = Letter(id = 1, navajoLetter = "33", null, null, LetterType.VOWEL, "naad33'", "corn")
-        Flashcard(letter = letter)
+        Flashcard(
+            letter = letter,
+            onPreviousClick = {},
+            onNextClick = {}
+        )
     }
 }
