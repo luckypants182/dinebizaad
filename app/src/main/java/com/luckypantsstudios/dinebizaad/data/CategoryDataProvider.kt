@@ -24,6 +24,11 @@ object CategoryDataProvider {
             iconString = stringResource(R.string.category_vowels_icon)
         ),
         Category(
+            CategoryType.FLASHCARDS,
+            stringResource(R.string.category_flashcards),
+            iconResource = R.drawable.lightning_bolt
+        ),
+        Category(
             CategoryType.NUMBERS,
             stringResource(R.string.category_numbers),
             iconString = stringResource(R.string.category_numbers_icon)

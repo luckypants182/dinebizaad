@@ -13,3 +13,6 @@ object ConsonantsView
 
 @Serializable
 object VowelsView
+
+@Serializable
+object FlashcardsView

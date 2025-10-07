@@ -4,7 +4,7 @@ import com.luckypantsstudios.dinebizaad.R
 import com.luckypantsstudios.dinebizaad.data.enums.LetterType
 object LetterDataProvider {
     fun getAlphabets() = listOf(
-        Letter(1, "a", null, R.raw.letter_a_sound, LetterType.VOWEL),
+        Letter(1, "a", null, R.raw.letter_a_sound, LetterType.VOWEL, "ashkii", "boy"),
         Letter(2, "b", null, null, LetterType.CONSONANT),
         Letter(3, "ch", null, null, LetterType.CONSONANT),
         Letter(4, "ch'", null, null, LetterType.CONSONANT),
@@ -16,7 +16,7 @@ object LetterDataProvider {
         Letter(10, "gh", null, null, LetterType.CONSONANT),
         Letter(11, "h", null, null, LetterType.CONSONANT),
         Letter(12, "hw", null, null, LetterType.CONSONANT),
-        Letter(13, "i", null, null, LetterType.VOWEL),
+        Letter(13, "i", null, null, LetterType.VOWEL ),
         Letter(14, "j", null, null, LetterType.CONSONANT),
         Letter(15, "k", null, null, LetterType.CONSONANT),
         Letter(16, "k'", null, null, LetterType.CONSONANT),

@@ -4,6 +4,7 @@ enum class CategoryType {
     ALPHABETS,
     CONSONANTS,
     VOWELS,
+    FLASHCARDS,
     NUMBERS,
     COLORS
 }
