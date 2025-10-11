@@ -121,7 +121,7 @@ object LetterDataProvider {
         Letter(28, "--", null, null, LetterType.VOWEL),
 
         // long high nasal
-        Letter(29, "33", null, null, LetterType.VOWEL, "naad33'", "corn", R.drawable.corn),
+        Letter(29, "33", null, null, LetterType.VOWEL, "naad33'", "corn"),
         Letter(30, "66", null, null, LetterType.VOWEL),
         Letter(31, "99", null, null, LetterType.VOWEL),
         Letter(32, "==", null, null, LetterType.VOWEL),

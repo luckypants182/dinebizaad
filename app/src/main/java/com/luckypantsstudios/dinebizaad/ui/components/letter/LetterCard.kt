@@ -19,7 +19,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
@@ -27,7 +26,6 @@ import androidx.compose.ui.unit.dp
 import com.luckypantsstudios.dinebizaad.data.Letter
 import com.luckypantsstudios.dinebizaad.data.enums.LetterType
 import com.luckypantsstudios.dinebizaad.ui.theme.AppFonts
-import com.luckypantsstudios.dinebizaad.ui.theme.DarkBlue
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @Composable
@@ -76,7 +74,7 @@ fun LetterCard(
             containerColor = if (isPlaying)
                 MaterialTheme.colorScheme.primary
             else
-                DarkBlue
+                MaterialTheme.colorScheme.secondary
         )
     ) {
         Column(
@@ -97,7 +95,7 @@ fun LetterText(text: String) {
         text = text,
         fontFamily = AppFonts.TimesNewRomanNavajo,
         style = MaterialTheme.typography.displaySmall,
-        color = Color.White,
+        color = MaterialTheme.colorScheme.onSurface,
         textAlign = TextAlign.Center,
     )
 }

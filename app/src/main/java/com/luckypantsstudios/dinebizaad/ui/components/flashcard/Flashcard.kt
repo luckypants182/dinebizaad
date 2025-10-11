@@ -23,7 +23,6 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
@@ -66,14 +65,14 @@ fun Flashcard(
                         text = letter.navajoLetter,
                         fontFamily = AppFonts.TimesNewRomanNavajo,
                         fontSize = 165.sp,
-                        color = Color.White,
+                        color = MaterialTheme.colorScheme.onSurface,
                         modifier = Modifier.padding(end = 10.dp)
                     )
                     Box(
                         modifier = Modifier
                             .size(40.dp)
                             .background(
-                                color = Color.White,
+                                color = MaterialTheme.colorScheme.onSurface,
                                 shape = CircleShape
                             ),
                         contentAlignment = Alignment.Center
@@ -93,7 +92,7 @@ fun Flashcard(
                         text = it,
                         fontFamily = AppFonts.TimesNewRomanNavajo,
                         fontSize = 50.sp,
-                        color = Color.White
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
 
@@ -102,14 +101,14 @@ fun Flashcard(
                         text = it,
                         fontFamily = AppFonts.TimesNewRomanNavajo,
                         fontSize = 30.sp,
-                        color = Color.White
+                        color = MaterialTheme.colorScheme.onSurface
                     )
                 }
 
                 letter.imageResource?.let {
                     Image(
                         painter = painterResource(it),
-                        contentDescription = "corn",
+                        contentDescription = "letter image",
                         modifier = Modifier
                             .size(250.dp)
                     )
@@ -117,51 +116,61 @@ fun Flashcard(
             }
         }
 
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(15.dp)
-        ) {
-            Box(
-                modifier = Modifier
-                    .height(45.dp)
-                    .weight(1f)
-                    .background(
-                        color = MaterialTheme.colorScheme.secondary,
-                        shape = RoundedCornerShape(8.dp)
-                    )
-                    .clickable { onPreviousClick() },
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.outline_arrow_back_ios_new_24),
-                    contentDescription = "Previous",
-                    tint = Color.White,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
-
-            Box(
-                modifier = Modifier
-                    .height(45.dp)
-                    .weight(1f)
-                    .background(
-                        color = MaterialTheme.colorScheme.secondary,
-                        shape = RoundedCornerShape(8.dp)
-                    )
-                    .clickable { onNextClick() },
-                contentAlignment = Alignment.Center
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.outline_arrow_forward_ios_24),
-                    contentDescription = "Next",
-                    tint = Color.White,
-                    modifier = Modifier.size(24.dp)
-                )
-            }
-        }
+        FlashcardButtons(
+            onPreviousClick = onPreviousClick,
+            onNextClick = onNextClick
+        )
     }
 }
 
+@Composable
+fun FlashcardButtons(
+    onPreviousClick: () -> Unit,
+    onNextClick: () -> Unit
+) {
+    Row(
+        modifier = Modifier.fillMaxWidth(),
+        horizontalArrangement = Arrangement.spacedBy(15.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .height(45.dp)
+                .weight(1f)
+                .background(
+                    color = MaterialTheme.colorScheme.secondary,
+                    shape = RoundedCornerShape(8.dp)
+                )
+                .clickable { onPreviousClick() },
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                painter = painterResource(id = R.drawable.outline_arrow_back_ios_new_24),
+                contentDescription = "Previous",
+                tint = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(24.dp)
+            )
+        }
+
+        Box(
+            modifier = Modifier
+                .height(45.dp)
+                .weight(1f)
+                .background(
+                    color = MaterialTheme.colorScheme.secondary,
+                    shape = RoundedCornerShape(8.dp)
+                )
+                .clickable { onNextClick() },
+            contentAlignment = Alignment.Center
+        ) {
+            Icon(
+                painter = painterResource(id = R.drawable.outline_arrow_forward_ios_24),
+                contentDescription = "Next",
+                tint = MaterialTheme.colorScheme.onSurface,
+                modifier = Modifier.size(24.dp)
+            )
+        }
+    }
+}
 
 @Preview(
     showBackground = true,

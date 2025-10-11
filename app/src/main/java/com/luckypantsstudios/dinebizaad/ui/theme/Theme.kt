@@ -16,6 +16,9 @@ private val DarkColorScheme = darkColorScheme(
     surface = DarkBlueGrey.copy(alpha = 0.98f),
     primary = DarkBlueGrey,
     secondary = DarkBlue,
+    tertiary = Color.Transparent,
+
+    onSurface = Color.White,
 )
 
 private val LightColorScheme = lightColorScheme(
