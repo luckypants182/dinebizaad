@@ -6,6 +6,7 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
@@ -53,7 +54,7 @@ fun Toolbar(
                     Icon(
                         painter = painterResource(id = R.drawable.outline_arrow_back_ios_new_24),
                         contentDescription = null,
-                        tint = android.graphics.Color.TRANSPARENT.let { androidx.compose.ui.graphics.Color.Transparent }
+                        tint = MaterialTheme.colorScheme.tertiary
                     )
                 }
             }
