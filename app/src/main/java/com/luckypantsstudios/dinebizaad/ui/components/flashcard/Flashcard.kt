@@ -51,66 +51,67 @@ fun Flashcard(
                 MaterialTheme.colorScheme.secondary
             )
         ) {
-            Column(
-                modifier = Modifier
-                    .fillMaxSize(),
-                verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
-                horizontalAlignment = Alignment.CenterHorizontally
+            Box(
+                modifier = Modifier.fillMaxSize()
             ) {
-                Row(
-                    verticalAlignment = Alignment.CenterVertically,
-                    horizontalArrangement = Arrangement.Center
+                Column(
+                    modifier = Modifier
+                        .fillMaxSize(),
+                    verticalArrangement = Arrangement.spacedBy(10.dp, Alignment.CenterVertically),
+                    horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
                         text = letter.navajoLetter,
                         fontFamily = AppFonts.TimesNewRomanNavajo,
                         fontSize = 165.sp,
                         color = MaterialTheme.colorScheme.onSurface,
-                        modifier = Modifier.padding(end = 10.dp)
                     )
-                    Box(
-                        modifier = Modifier
-                            .size(40.dp)
-                            .background(
-                                color = MaterialTheme.colorScheme.onSurface,
-                                shape = CircleShape
-                            ),
-                        contentAlignment = Alignment.Center
-                    ) {
+
+                    letter.navajoWord?.let {
+                        Text(
+                            text = it.replaceFirstChar { char -> char.uppercase() },
+                            fontFamily = AppFonts.TimesNewRomanNavajo,
+                            fontSize = 50.sp,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+
+                    letter.englishWord?.let {
+                        Text(
+                            text = it.replaceFirstChar { char -> char.uppercase() },
+                            fontFamily = AppFonts.TimesNewRomanNavajo,
+                            fontSize = 30.sp,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+
+                    letter.imageResource?.let {
                         Image(
-                            painter = painterResource(R.drawable.outline_volume_up_24),
-                            contentDescription = null,
+                            painter = painterResource(it),
+                            contentDescription = "letter image",
                             modifier = Modifier
-                                .size(35.dp),
-                            colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary)
+                                .size(250.dp)
                         )
                     }
                 }
 
-                letter.navajoWord?.let {
-                    Text(
-                        text = it,
-                        fontFamily = AppFonts.TimesNewRomanNavajo,
-                        fontSize = 50.sp,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-
-                letter.englishWord?.let {
-                    Text(
-                        text = it,
-                        fontFamily = AppFonts.TimesNewRomanNavajo,
-                        fontSize = 30.sp,
-                        color = MaterialTheme.colorScheme.onSurface
-                    )
-                }
-
-                letter.imageResource?.let {
+                Box(
+                    modifier = Modifier
+                        .align(Alignment.TopEnd)
+                        .padding(top = 20.dp, end = 20.dp)
+                        .size(40.dp)
+                        .background(
+                            color = MaterialTheme.colorScheme.onSurface,
+                            shape = CircleShape
+                        ),
+                    contentAlignment = Alignment.Center
+                ) {
                     Image(
-                        painter = painterResource(it),
-                        contentDescription = "letter image",
+                        painter = painterResource(R.drawable.outline_volume_up_24),
+                        contentDescription = null,
                         modifier = Modifier
-                            .size(250.dp)
+                            .size(35.dp),
+                        colorFilter = ColorFilter.tint(MaterialTheme.colorScheme.secondary)
                     )
                 }
             }
