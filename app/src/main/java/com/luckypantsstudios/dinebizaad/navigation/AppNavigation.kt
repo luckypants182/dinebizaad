@@ -9,6 +9,7 @@ import com.luckypantsstudios.dinebizaad.R
 import com.luckypantsstudios.dinebizaad.data.LetterDataProvider
 import com.luckypantsstudios.dinebizaad.ui.components.letter.LettersView
 import com.luckypantsstudios.dinebizaad.ui.components.MainView
+import com.luckypantsstudios.dinebizaad.ui.components.flashcard.FlashcardView
 
 @Composable
 fun AppNavigation() {
@@ -39,6 +40,12 @@ fun AppNavigation() {
                 navController = navController,
                 title = stringResource(R.string.vowels_view_title),
                 letters = LetterDataProvider.getVowels()
+            )
+        }
+        composable<FlashcardsView> {
+            FlashcardView(
+                navController = navController,
+                letters = LetterDataProvider.getConsonants() + LetterDataProvider.getVowels()
             )
         }
     }

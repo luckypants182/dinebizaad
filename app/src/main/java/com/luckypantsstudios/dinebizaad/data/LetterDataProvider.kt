@@ -16,7 +16,7 @@ object LetterDataProvider {
         Letter(10, "gh", null, null, LetterType.CONSONANT),
         Letter(11, "h", null, null, LetterType.CONSONANT),
         Letter(12, "hw", null, null, LetterType.CONSONANT),
-        Letter(13, "i", null, null, LetterType.VOWEL),
+        Letter(13, "i", null, null, LetterType.VOWEL ),
         Letter(14, "j", null, null, LetterType.CONSONANT),
         Letter(15, "k", null, null, LetterType.CONSONANT),
         Letter(16, "k'", null, null, LetterType.CONSONANT),
@@ -120,7 +120,7 @@ object LetterDataProvider {
         Letter(28, "--", null, null, LetterType.VOWEL),
 
         // long high nasal
-        Letter(29, "33", null, null, LetterType.VOWEL),
+        Letter(29, "33", null, null, LetterType.VOWEL, "naad33'", "corn"),
         Letter(30, "66", null, null, LetterType.VOWEL),
         Letter(31, "99", null, null, LetterType.VOWEL),
         Letter(32, "==", null, null, LetterType.VOWEL),

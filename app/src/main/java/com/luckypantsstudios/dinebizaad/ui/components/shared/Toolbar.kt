@@ -2,14 +2,18 @@ package com.luckypantsstudios.dinebizaad.ui.components.shared
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.sp
 import com.luckypantsstudios.dinebizaad.R
@@ -27,6 +31,8 @@ fun Toolbar(
                 Text(
                     text = title,
                     fontSize = 24.sp,
+                    textAlign = TextAlign.Center,
+                    modifier = Modifier.fillMaxWidth()
                 )
             },
             navigationIcon = {
@@ -36,6 +42,19 @@ fun Toolbar(
                     Icon(
                         painter = painterResource(id = R.drawable.outline_arrow_back_ios_new_24),
                         contentDescription = stringResource(R.string.back_button_description)
+                    )
+                }
+            },
+            actions = {
+                // Invisible spacer to balance the navigation icon
+                IconButton(
+                    onClick = { },
+                    enabled = false
+                ) {
+                    Icon(
+                        painter = painterResource(id = R.drawable.outline_arrow_back_ios_new_24),
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.tertiary
                     )
                 }
             }
