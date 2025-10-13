@@ -1,4 +1,4 @@
-package com.luckypantsstudios.dinebizaad.data
+package com.luckypantsstudios.dinebizaad.data.category
 
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource

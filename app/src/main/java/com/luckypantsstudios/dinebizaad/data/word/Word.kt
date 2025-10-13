@@ -1,4 +1,4 @@
-package com.luckypantsstudios.dinebizaad.data
+package com.luckypantsstudios.dinebizaad.data.word
 
 data class Word (
     val word: String,

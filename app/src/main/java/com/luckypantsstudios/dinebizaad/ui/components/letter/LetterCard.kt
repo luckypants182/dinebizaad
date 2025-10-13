@@ -24,7 +24,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.luckypantsstudios.dinebizaad.constants.AppConstants
-import com.luckypantsstudios.dinebizaad.data.Letter
+import com.luckypantsstudios.dinebizaad.data.letter.Letter
 import com.luckypantsstudios.dinebizaad.data.enums.LetterType
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 

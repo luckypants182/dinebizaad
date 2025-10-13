@@ -3,6 +3,7 @@ package com.luckypantsstudios.dinebizaad.ui.components.shared
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.size
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
@@ -42,7 +43,8 @@ fun Toolbar(
                 ) {
                     Icon(
                         painter = painterResource(id = R.drawable.outline_arrow_back_ios_new_24),
-                        contentDescription = stringResource(R.string.back_button_description)
+                        contentDescription = stringResource(R.string.back_button_description),
+                        modifier = Modifier.size(AppConstants.defaultIconSize)
                     )
                 }
             },

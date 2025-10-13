@@ -1,4 +1,4 @@
-package com.luckypantsstudios.dinebizaad.data
+package com.luckypantsstudios.dinebizaad.data.letter
 
 import com.luckypantsstudios.dinebizaad.R
 import com.luckypantsstudios.dinebizaad.data.enums.LetterType

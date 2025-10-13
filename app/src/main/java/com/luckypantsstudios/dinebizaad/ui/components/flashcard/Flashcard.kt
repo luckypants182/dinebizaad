@@ -29,7 +29,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.luckypantsstudios.dinebizaad.R
 import com.luckypantsstudios.dinebizaad.constants.AppConstants
-import com.luckypantsstudios.dinebizaad.data.Letter
+import com.luckypantsstudios.dinebizaad.data.letter.Letter
 import com.luckypantsstudios.dinebizaad.data.enums.LetterType
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
@@ -147,7 +147,7 @@ fun FlashcardButtons(
                 painter = painterResource(id = R.drawable.outline_arrow_back_ios_new_24),
                 contentDescription = "Previous",
                 tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(AppConstants.defaultIconSize)
             )
         }
 
@@ -166,7 +166,7 @@ fun FlashcardButtons(
                 painter = painterResource(id = R.drawable.outline_arrow_forward_ios_24),
                 contentDescription = "Next",
                 tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(AppConstants.defaultIconSize)
             )
         }
     }

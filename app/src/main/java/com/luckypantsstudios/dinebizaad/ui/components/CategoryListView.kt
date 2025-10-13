@@ -29,8 +29,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.luckypantsstudios.dinebizaad.constants.AppConstants
-import com.luckypantsstudios.dinebizaad.data.Category
-import com.luckypantsstudios.dinebizaad.data.CategoryDataProvider
+import com.luckypantsstudios.dinebizaad.data.category.Category
+import com.luckypantsstudios.dinebizaad.data.category.CategoryDataProvider
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @Composable
@@ -85,7 +85,7 @@ private fun CategoryIcon(category: Category) {
                 painter = painterResource(id = iconRes),
                 contentDescription = category.title,
                 tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(AppConstants.defaultIconSize)
             )
         } ?: category.iconString?.let { iconString ->
             Text(
