@@ -7,6 +7,7 @@ import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.unit.dp
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.luckypantsstudios.dinebizaad.data.enums.CategoryType
@@ -14,6 +15,7 @@ import com.luckypantsstudios.dinebizaad.navigation.AlphabetsView
 import com.luckypantsstudios.dinebizaad.navigation.ConsonantsView
 import com.luckypantsstudios.dinebizaad.navigation.VowelsView
 import com.luckypantsstudios.dinebizaad.navigation.FlashcardsView
+import com.luckypantsstudios.dinebizaad.navigation.NumbersView
 import com.luckypantsstudios.dinebizaad.ui.components.shared.AppBackground
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
@@ -27,7 +29,9 @@ fun MainView(
             topBar = { MainToolbar() },
         ) { innerPadding ->
             Column(
-                modifier = Modifier.padding(innerPadding)
+                modifier = Modifier
+                    .padding(innerPadding)
+                    .padding(top = 10.dp)
             ) {
                 CategoryListView { category ->
                     if (category.categoryType == CategoryType.ALPHABETS) {
@@ -41,6 +45,9 @@ fun MainView(
                     }
                     if (category.categoryType == CategoryType.FLASHCARDS) {
                         navController.navigate(FlashcardsView)
+                    }
+                    if (category.categoryType == CategoryType.NUMBERS) {
+                        navController.navigate(NumbersView)
                     }
                 }
             }

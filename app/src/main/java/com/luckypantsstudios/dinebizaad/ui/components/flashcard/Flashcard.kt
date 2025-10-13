@@ -27,11 +27,10 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.luckypantsstudios.dinebizaad.R
+import com.luckypantsstudios.dinebizaad.constants.AppConstants
 import com.luckypantsstudios.dinebizaad.data.Letter
 import com.luckypantsstudios.dinebizaad.data.enums.LetterType
-import com.luckypantsstudios.dinebizaad.ui.theme.AppFonts
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @Composable
@@ -62,16 +61,16 @@ fun Flashcard(
                 ) {
                     Text(
                         text = letter.navajoLetter,
-                        fontFamily = AppFonts.TimesNewRomanNavajo,
-                        fontSize = 165.sp,
+                        fontFamily = AppConstants.defaultFontFamily,
+                        fontSize = AppConstants.flashcardLetterFontSize,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
 
                     letter.navajoWord?.let {
                         Text(
                             text = it.replaceFirstChar { char -> char.uppercase() },
-                            fontFamily = AppFonts.TimesNewRomanNavajo,
-                            fontSize = 50.sp,
+                            fontFamily = AppConstants.defaultFontFamily,
+                            fontSize = AppConstants.flashcardNavajoWordFontSize,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -79,8 +78,8 @@ fun Flashcard(
                     letter.englishWord?.let {
                         Text(
                             text = it.replaceFirstChar { char -> char.uppercase() },
-                            fontFamily = AppFonts.TimesNewRomanNavajo,
-                            fontSize = 30.sp,
+                            fontFamily = AppConstants.defaultEnglishFontFamily,
+                            fontSize = AppConstants.flashcardEnglishWordFontSize,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }

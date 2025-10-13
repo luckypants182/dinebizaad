@@ -15,8 +15,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.ui.unit.sp
 import com.luckypantsstudios.dinebizaad.R
+import com.luckypantsstudios.dinebizaad.constants.AppConstants
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -30,7 +30,8 @@ fun Toolbar(
             title = {
                 Text(
                     text = title,
-                    fontSize = 24.sp,
+                    fontSize = AppConstants.defaultFontSize,
+                    fontFamily = AppConstants.defaultEnglishFontFamily,
                     textAlign = TextAlign.Center,
                     modifier = Modifier.fillMaxWidth()
                 )

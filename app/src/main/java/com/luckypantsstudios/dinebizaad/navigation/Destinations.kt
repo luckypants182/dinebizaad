@@ -16,3 +16,6 @@ object VowelsView
 
 @Serializable
 object FlashcardsView
+
+@Serializable
+object NumbersView

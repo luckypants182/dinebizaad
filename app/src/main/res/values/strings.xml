@@ -35,4 +35,7 @@
 
     <!-- Vowels View Strings -->
     <string name="vowels_view_title">Vowels</string>
+
+    <!-- Numbers View Strings -->
+    <string name="numbers_view_title">Numbers</string>
 </resources>
