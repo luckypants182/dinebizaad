@@ -53,9 +53,9 @@ fun NumbersView(
 fun NumbersViewPreviewDark() {
     DineBizaadTheme {
         val numbers = listOf(
-            Word(word = "1", navajoWord = "t'11[a'7"),
-            Word(word = "2", navajoWord = "naaki"),
-            Word(word = "3", navajoWord = "t11'")
+            Word(id = 1, word = "1", navajoWord = "t'11[a'7"),
+            Word(id = 2, word = "2", navajoWord = "naaki"),
+            Word(id = 3, word = "3", navajoWord = "t11'")
         )
         NumbersView(
             navController = rememberNavController(),

@@ -110,7 +110,8 @@ fun LetterText(text: String) {
 fun LetterCardViewPreviewDark() {
     DineBizaadTheme {
         val letter = Letter(id = 1, navajoLetter = "a", null, null, LetterType.VOWEL)
-        LetterCard(letter = letter,
+        LetterCard(
+            letter = letter,
             isPlaying = false,
             onPlayClicked = {},
             onPlayCompleted = {}
