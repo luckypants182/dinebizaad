@@ -46,7 +46,6 @@ fun AppBackground(content: @Composable () -> Unit) {
     ) {
         BackgroundImage(xOffsetFraction = 0.3f, yOffsetFraction = 0.13f)
         BackgroundImage(xOffsetFraction = -0.3f, yOffsetFraction = 0.58f)
-
         content()
     }
 }

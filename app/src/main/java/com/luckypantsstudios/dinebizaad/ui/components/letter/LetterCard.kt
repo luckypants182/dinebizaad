@@ -23,9 +23,9 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.luckypantsstudios.dinebizaad.data.Letter
+import com.luckypantsstudios.dinebizaad.constants.AppConstants
+import com.luckypantsstudios.dinebizaad.data.letter.Letter
 import com.luckypantsstudios.dinebizaad.data.enums.LetterType
-import com.luckypantsstudios.dinebizaad.ui.theme.AppFonts
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @Composable
@@ -93,7 +93,7 @@ fun LetterCard(
 fun LetterText(text: String) {
     Text(
         text = text,
-        fontFamily = AppFonts.TimesNewRomanNavajo,
+        fontFamily = AppConstants.defaultFontFamily,
         style = MaterialTheme.typography.displaySmall,
         color = MaterialTheme.colorScheme.onSurface,
         textAlign = TextAlign.Center,
@@ -110,7 +110,8 @@ fun LetterText(text: String) {
 fun LetterCardViewPreviewDark() {
     DineBizaadTheme {
         val letter = Letter(id = 1, navajoLetter = "a", null, null, LetterType.VOWEL)
-        LetterCard(letter = letter,
+        LetterCard(
+            letter = letter,
             isPlaying = false,
             onPlayClicked = {},
             onPlayCompleted = {}

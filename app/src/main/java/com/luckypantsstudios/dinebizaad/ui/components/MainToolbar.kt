@@ -18,9 +18,8 @@ import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.luckypantsstudios.dinebizaad.R
-import com.luckypantsstudios.dinebizaad.ui.theme.AppFonts
+import com.luckypantsstudios.dinebizaad.constants.AppConstants
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -31,8 +30,8 @@ fun MainToolbar() {
             title = {
                 Text(
                     text = stringResource(R.string.toolbar_title),
-                    fontFamily = AppFonts.VerdanaNavajo,
-                    fontSize = 24.sp,
+                    fontFamily = AppConstants.defaultFontFamily,
+                    style = MaterialTheme.typography.displaySmall,
                     modifier = Modifier.padding(start = 10.dp)
                 )
             },

@@ -1,4 +1,4 @@
-package com.luckypantsstudios.dinebizaad.data
+package com.luckypantsstudios.dinebizaad.data.letter
 
 import androidx.annotation.DrawableRes
 import com.luckypantsstudios.dinebizaad.data.enums.LetterType

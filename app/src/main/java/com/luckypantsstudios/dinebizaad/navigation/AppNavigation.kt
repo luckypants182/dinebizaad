@@ -6,9 +6,11 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import com.luckypantsstudios.dinebizaad.R
-import com.luckypantsstudios.dinebizaad.data.LetterDataProvider
+import com.luckypantsstudios.dinebizaad.data.letter.LetterDataProvider
+import com.luckypantsstudios.dinebizaad.data.word.WordDataProvider
 import com.luckypantsstudios.dinebizaad.ui.components.letter.LettersView
 import com.luckypantsstudios.dinebizaad.ui.components.MainView
+import com.luckypantsstudios.dinebizaad.ui.components.number.NumbersView
 import com.luckypantsstudios.dinebizaad.ui.components.flashcard.FlashcardView
 
 @Composable
@@ -46,6 +48,13 @@ fun AppNavigation() {
             FlashcardView(
                 navController = navController,
                 letters = LetterDataProvider.getConsonants() + LetterDataProvider.getVowels()
+            )
+        }
+        composable<NumbersView> {
+            NumbersView(
+                navController = navController,
+                title = stringResource(R.string.numbers_view_title),
+                numbers = WordDataProvider.getOneThroughThirty()
             )
         }
     }

@@ -27,11 +27,10 @@ import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
 import com.luckypantsstudios.dinebizaad.R
-import com.luckypantsstudios.dinebizaad.data.Letter
+import com.luckypantsstudios.dinebizaad.constants.AppConstants
+import com.luckypantsstudios.dinebizaad.data.letter.Letter
 import com.luckypantsstudios.dinebizaad.data.enums.LetterType
-import com.luckypantsstudios.dinebizaad.ui.theme.AppFonts
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @Composable
@@ -62,16 +61,16 @@ fun Flashcard(
                 ) {
                     Text(
                         text = letter.navajoLetter,
-                        fontFamily = AppFonts.TimesNewRomanNavajo,
-                        fontSize = 165.sp,
+                        fontFamily = AppConstants.defaultFontFamily,
+                        fontSize = AppConstants.flashcardLetterFontSize,
                         color = MaterialTheme.colorScheme.onSurface,
                     )
 
                     letter.navajoWord?.let {
                         Text(
                             text = it.replaceFirstChar { char -> char.uppercase() },
-                            fontFamily = AppFonts.TimesNewRomanNavajo,
-                            fontSize = 50.sp,
+                            fontFamily = AppConstants.defaultFontFamily,
+                            fontSize = AppConstants.flashcardNavajoWordFontSize,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -79,8 +78,8 @@ fun Flashcard(
                     letter.englishWord?.let {
                         Text(
                             text = it.replaceFirstChar { char -> char.uppercase() },
-                            fontFamily = AppFonts.TimesNewRomanNavajo,
-                            fontSize = 30.sp,
+                            fontFamily = AppConstants.defaultEnglishFontFamily,
+                            fontSize = AppConstants.flashcardEnglishWordFontSize,
                             color = MaterialTheme.colorScheme.onSurface
                         )
                     }
@@ -148,7 +147,7 @@ fun FlashcardButtons(
                 painter = painterResource(id = R.drawable.outline_arrow_back_ios_new_24),
                 contentDescription = "Previous",
                 tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(AppConstants.defaultIconSize)
             )
         }
 
@@ -167,7 +166,7 @@ fun FlashcardButtons(
                 painter = painterResource(id = R.drawable.outline_arrow_forward_ios_24),
                 contentDescription = "Next",
                 tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(AppConstants.defaultIconSize)
             )
         }
     }

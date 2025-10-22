@@ -7,11 +7,13 @@ import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.Scaffold
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
-import com.luckypantsstudios.dinebizaad.data.Letter
-import com.luckypantsstudios.dinebizaad.data.LetterDataProvider
+import com.luckypantsstudios.dinebizaad.R
+import com.luckypantsstudios.dinebizaad.data.letter.Letter
+import com.luckypantsstudios.dinebizaad.data.letter.LetterDataProvider
 import com.luckypantsstudios.dinebizaad.ui.components.shared.AppBackground
 import com.luckypantsstudios.dinebizaad.ui.components.shared.Toolbar
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
@@ -55,7 +57,7 @@ fun LettersViewPreviewDark() {
 
         LettersView(
             navController = rememberNavController(),
-            title = "Alphabets",
+            title = stringResource(R.string.alphabets_view_title),
             letters = alphabets,
             content = { LettersListView(it) }
         )

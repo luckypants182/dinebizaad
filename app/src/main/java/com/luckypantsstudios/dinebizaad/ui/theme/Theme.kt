@@ -18,7 +18,7 @@ private val DarkColorScheme = darkColorScheme(
     secondary = DarkBlue,
     tertiary = Color.Transparent,
 
-    onSurface = Color.White,
+    onSurface = Color.White, // Text Color
 )
 
 private val LightColorScheme = lightColorScheme(

@@ -25,12 +25,12 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.luckypantsstudios.dinebizaad.data.Category
-import com.luckypantsstudios.dinebizaad.data.CategoryDataProvider
-import com.luckypantsstudios.dinebizaad.ui.theme.AppFonts
+import com.luckypantsstudios.dinebizaad.constants.AppConstants
+import com.luckypantsstudios.dinebizaad.data.category.Category
+import com.luckypantsstudios.dinebizaad.data.category.CategoryDataProvider
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @Composable
@@ -56,7 +56,7 @@ fun CategoryListView(
                 )
             ) {
                 Row(
-                    modifier = Modifier.padding(16.dp),
+                    modifier = Modifier.padding(5.dp),
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     CategoryIcon(category = category)
@@ -72,8 +72,8 @@ fun CategoryListView(
 private fun CategoryIcon(category: Category) {
     Box(
         modifier = Modifier
-            .width(40.dp)
-            .height(40.dp)
+            .width(50.dp)
+            .height(50.dp)
             .background(
                 color = MaterialTheme.colorScheme.secondary,
                 shape = RoundedCornerShape(5.dp)
@@ -85,12 +85,14 @@ private fun CategoryIcon(category: Category) {
                 painter = painterResource(id = iconRes),
                 contentDescription = category.title,
                 tint = MaterialTheme.colorScheme.onSurface,
-                modifier = Modifier.size(24.dp)
+                modifier = Modifier.size(AppConstants.defaultIconSize)
             )
         } ?: category.iconString?.let { iconString ->
             Text(
                 text = iconString,
-                fontSize = 16.sp,
+                fontSize = AppConstants.categoryIconStringFontSize,
+                fontFamily = AppConstants.defaultEnglishFontFamily,
+                fontWeight = FontWeight.Bold,
                 color = MaterialTheme.colorScheme.onSurface,
             )
         }
@@ -102,14 +104,14 @@ private fun CategoryContent(category: Category) {
     Column {
         Text(
             text = category.title,
-            fontSize = 20.sp,
-            fontFamily = AppFonts.VerdanaNavajo,
+            fontSize = AppConstants.categoryTitleFontSize,
+            fontFamily = AppConstants.defaultEnglishFontFamily,
             color = MaterialTheme.colorScheme.onSurface
         )
         category.description?.let { description ->
             Text(
                 text = description,
-                fontSize = 14.sp,
+                fontSize = AppConstants.categoryDescriptionFontSize,
                 modifier = Modifier.padding(top = 4.dp)
             )
         }
