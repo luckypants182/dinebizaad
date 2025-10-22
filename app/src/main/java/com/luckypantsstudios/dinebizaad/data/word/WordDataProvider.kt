@@ -3,7 +3,6 @@ package com.luckypantsstudios.dinebizaad.data.word
 import com.luckypantsstudios.dinebizaad.R
 
 object WordDataProvider {
-
     fun getOneThroughThirty() = listOf (
         Word(id = 1, word = "1", navajoWord = "t'11[a'7", navajoSound = R.raw.number_1_sound),
         Word(id = 2, word = "2", navajoWord = "naaki"),
