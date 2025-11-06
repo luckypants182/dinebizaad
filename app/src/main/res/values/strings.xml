@@ -26,6 +26,11 @@
     <string name="category_vowels_icon">Á</string>
     <string name="category_numbers_icon">123</string>
 
+    <!-- Section titles -->
+    <string name="section_pronunciation">Lesson 1 - Pronunciation</string>
+    <string name="section_numbers_and_counting">Lesson 2 - Numbers &amp; Counting</string>
+    <string name="section_colors_and_shapes">Lesson 3 - Colors &amp; Shapes</string>
+
     <!-- Alphabets View Strings -->
     <string name="alphabets_view_title">Alphabets</string>
     <string name="audio_button_description">Play Audio</string>

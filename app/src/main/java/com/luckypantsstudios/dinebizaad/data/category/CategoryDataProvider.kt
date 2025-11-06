@@ -4,38 +4,45 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.res.stringResource
 import com.luckypantsstudios.dinebizaad.R
 import com.luckypantsstudios.dinebizaad.data.enums.CategoryType
+import com.luckypantsstudios.dinebizaad.data.enums.SectionType
 
 object CategoryDataProvider {
     @Composable
     fun getCategories() = listOf(
         Category(
-            CategoryType.ALPHABETS,
-            stringResource(R.string.category_alphabets),
+            categoryType = CategoryType.ALPHABETS,
+            title = stringResource(R.string.category_alphabets),
+            section = SectionType.Pronunciation,
             iconString = stringResource(R.string.category_alphabets_icon)
         ),
         Category(
-            CategoryType.CONSONANTS,
-            stringResource(R.string.category_consonants),
+            categoryType = CategoryType.CONSONANTS,
+            title = stringResource(R.string.category_consonants),
+            section = SectionType.Pronunciation,
             iconString = stringResource(R.string.category_consonants_icon)
         ),
         Category(
-            CategoryType.VOWELS,
-            stringResource(R.string.category_vowels),
+            categoryType = CategoryType.VOWELS,
+            title = stringResource(R.string.category_vowels),
+            section = SectionType.Pronunciation,
             iconString = stringResource(R.string.category_vowels_icon)
         ),
         Category(
-            CategoryType.FLASHCARDS,
-            stringResource(R.string.category_flashcards),
+            categoryType = CategoryType.FLASHCARDS,
+            title = stringResource(R.string.category_flashcards),
+            section = SectionType.Pronunciation,
             iconResource = R.drawable.lightning_bolt
         ),
         Category(
-            CategoryType.NUMBERS,
-            stringResource(R.string.category_numbers),
+            categoryType = CategoryType.NUMBERS,
+            title = stringResource(R.string.category_numbers),
+            section = SectionType.NumbersAndCounting,
             iconString = stringResource(R.string.category_numbers_icon)
         ),
         Category(
-            CategoryType.COLORS,
-            stringResource(R.string.category_colors),
+            categoryType = CategoryType.COLORS,
+            title = stringResource(R.string.category_colors),
+            section = SectionType.ColorsAndShapes,
             iconResource = R.drawable.outline_colors_24
         )
     )
