@@ -48,7 +48,7 @@ fun CategoryListView(
     val categories = CategoryDataProvider.getCategories()
     val groupedCategories = categories.groupBy { it.section }
     var expandedSections by remember {
-        mutableStateOf(groupedCategories.keys.associateWith { true } )
+        mutableStateOf(groupedCategories.keys.associateWith { true })
     }
 
     LazyColumn(
@@ -57,17 +57,17 @@ fun CategoryListView(
         verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
         groupedCategories.forEach { (section, categoriesInSection) ->
-        item {
-            SectionHeader(
-                sectionTitle = stringResource(section.displayName),
-                isExpanded = expandedSections[section] ?: false,
-                onToggle = {
-                    expandedSections = expandedSections.toMutableMap().apply {
-                        this[section] = !(this[section] ?: false)
+            item {
+                SectionHeader(
+                    sectionTitle = stringResource(section.displayName),
+                    isExpanded = expandedSections[section] ?: false,
+                    onToggle = {
+                        expandedSections = expandedSections.toMutableMap().apply {
+                            this[section] = !(this[section] ?: false)
+                        }
                     }
-                }
-            )
-        }
+                )
+            }
             if (expandedSections[section] == true) {
                 items(categoriesInSection) { category ->
                     Card(
