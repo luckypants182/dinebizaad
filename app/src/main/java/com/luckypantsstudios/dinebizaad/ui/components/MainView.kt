@@ -32,7 +32,7 @@ fun MainView(
             Column(
                 modifier = Modifier
                     .padding(innerPadding)
-                    .padding(top = AppConstants.defaultTopPadding)
+                    .padding(top = AppConstants.defaultTopPadding, start = 8.dp, end = 4.dp)
             ) {
                 CategoryListView { category ->
                     if (category.categoryType == CategoryType.ALPHABETS) {

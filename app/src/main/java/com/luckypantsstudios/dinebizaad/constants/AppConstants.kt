@@ -12,6 +12,7 @@ object AppConstants {
     val defaultFontSize = 25.sp
     val defaultFontFamily = AppFonts.TimesNewRomanNavajo
     val defaultEnglishFontFamily = AppFonts.TimesNewRoman
+    val defaultSectionFontSize = 20.sp
 
 // Flashcard Constants
     val flashcardLetterFontSize = 165.sp
