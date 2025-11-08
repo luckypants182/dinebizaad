@@ -25,10 +25,8 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.mutableStateMapOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -47,8 +45,12 @@ fun CategoryListView(
 ) {
     val categories = CategoryDataProvider.getCategories()
     val groupedCategories = categories.groupBy { it.section }
-    var expandedSections by remember {
-        mutableStateOf(groupedCategories.keys.associateWith { true })
+    val expandedSections = remember {
+        mutableStateMapOf<Any, Boolean>().apply {
+            groupedCategories.keys.forEach { key ->
+                this[key] = true
+            }
+        }
     }
 
     LazyColumn(
@@ -62,9 +64,7 @@ fun CategoryListView(
                     sectionTitle = stringResource(section.displayName),
                     isExpanded = expandedSections[section] ?: false,
                     onToggle = {
-                        expandedSections = expandedSections.toMutableMap().apply {
-                            this[section] = !(this[section] ?: false)
-                        }
+                        expandedSections[section] = !(expandedSections[section] ?: false)
                     }
                 )
             }
