@@ -60,7 +60,7 @@ fun LettersListView(letters: List<Letter>) {
                         text = syllableType?.getDisplayName(context) ?: stringResource(R.string.default_string_error),
                         fontFamily = AppConstants.defaultFontFamily,
                         style = MaterialTheme.typography.headlineSmall,
-                        modifier = Modifier.padding(vertical = 8.dp)
+                        modifier = Modifier.padding(vertical = 4.dp)
                     )
                 }
                 items(lettersInGroup) { letter ->
