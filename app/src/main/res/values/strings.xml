@@ -1,4 +1,6 @@
 <resources>
+    <string name="default_string_error">Error: String Not Available</string>
+
     <string name="app_name">Dine Bizaad</string>
     <string name="toolbar_title">Din4 Bizaad</string>
     <string name="navajo_flag_description">Navajo Flag</string>
@@ -43,4 +45,29 @@
 
     <!-- Numbers View Strings -->
     <string name="numbers_view_title">Numbers</string>
+
+    <!-- Letter List View Strings -->
+    <string name="no_letters_available">No letters available</string>
+    <string name="check_back_later">Check back later for new content</string>
+
+    <!-- Syllable Type Display Names -->
+    <string name="syllable_type_short_low">Short Low</string>
+    <string name="syllable_type_short_high">Short High</string>
+    <string name="syllable_type_short_low_nasal">Short Low Nasal</string>
+    <string name="syllable_type_short_high_nasal">Short High Nasal</string>
+    <string name="syllable_type_long_low">Long Low</string>
+    <string name="syllable_type_long_high">Long High</string>
+    <string name="syllable_type_long_low_nasal">Long Low Nasal</string>
+    <string name="syllable_type_long_high_nasal">Long High Nasal</string>
+    <string name="syllable_type_short_low_with_glottal_stop">Short Low with Glottal Stop</string>
+    <string name="syllable_type_short_high_with_glottal_stop">Short High with Glottal Stop</string>
+    <string name="syllable_type_short_low_nasal_with_glottal_stop">Short Low Nasal with Glottal Stop</string>
+    <string name="syllable_type_short_high_nasal_with_glottal_stop">Short High Nasal with Glottal Stop</string>
+    <string name="syllable_type_long_low_with_glottal_stop">Long Low with Glottal Stop</string>
+    <string name="syllable_type_long_high_with_glottal_stop">Long High with Glottal Stop</string>
+    <string name="syllable_type_long_low_nasal_with_glottal_stop">Long Low Nasal with Glottal Stop</string>
+    <string name="syllable_type_long_high_nasal_with_glottal_stop">Long High Nasal with Glottal Stop</string>
+    <string name="syllable_type_falling_tone">Falling Tone</string>
+    <string name="syllable_type_rising_tone">Rising Tone</string>
+    <string name="syllable_type_diphthongs">Diphthongs</string>
 </resources>

@@ -79,9 +79,9 @@ fun FlashcardView(
 fun FlashcardViewPreviewDark() {
     DineBizaadTheme {
         val letters = listOf(
-            Letter(id = 1, navajoLetter = "33", null, null, LetterType.VOWEL, "naad33'", "corn"),
-            Letter(id = 1, navajoLetter = "33", null, null, LetterType.VOWEL, "naad33'", "corn"),
-            Letter(id = 1, navajoLetter = "33", null, null, LetterType.VOWEL, "naad33'", "corn"),
+            Letter(id = 1, navajoLetter = "33", "naad33'", "corn", LetterType.VOWEL),
+            Letter(id = 1, navajoLetter = "33", "naad33'", "corn", LetterType.VOWEL),
+            Letter(id = 1, navajoLetter = "33", "naad33'", "corn", LetterType.VOWEL),
         )
 
         FlashcardView(
