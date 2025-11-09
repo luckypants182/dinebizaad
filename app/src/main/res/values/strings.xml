@@ -1,11 +1,15 @@
 <resources>
+    <!-- Default Strings -->
+    <string name="default_string_error">Error: String Not Available</string>
+
+    <!-- Toolbar Strings -->
     <string name="app_name">Dine Bizaad</string>
     <string name="toolbar_title">Din4 Bizaad</string>
     <string name="navajo_flag_description">Navajo Flag</string>
     <string name="settings_description">Settings</string>
     <string name="back_button_description">Back</string>
 
-    <!-- Category titles -->
+    <!-- Category Title Strings -->
     <string name="category_alphabets">Alphabets</string>
     <string name="category_consonants">Consonants</string>
     <string name="category_vowels">Vowels</string>
@@ -13,7 +17,7 @@
     <string name="category_numbers">Numbers</string>
     <string name="category_colors">Colors</string>
 
-    <!-- Category descriptions -->
+    <!-- Category Description Strings -->
     <string name="category_alphabets_desc">Learn Navajo alphabet</string>
     <string name="category_consonants_desc">Practice consonant sounds</string>
     <string name="category_vowels_desc">Master vowel pronunciation</string>
@@ -26,7 +30,7 @@
     <string name="category_vowels_icon">Á</string>
     <string name="category_numbers_icon">123</string>
 
-    <!-- Section titles -->
+    <!-- Section Title Strings -->
     <string name="section_pronunciation">Lesson 1 - Pronunciation</string>
     <string name="section_numbers_and_counting">Lesson 2 - Numbers &amp; Counting</string>
     <string name="section_colors_and_shapes">Lesson 3 - Colors &amp; Shapes</string>
@@ -43,4 +47,29 @@
 
     <!-- Numbers View Strings -->
     <string name="numbers_view_title">Numbers</string>
+
+    <!-- Letter List View Strings -->
+    <string name="no_letters_available">No letters available</string>
+    <string name="check_back_later">Check back later for new content</string>
+
+    <!-- Syllable Type Display Name Strings -->
+    <string name="syllable_type_short_low">Short Low</string>
+    <string name="syllable_type_short_high">Short High</string>
+    <string name="syllable_type_short_low_nasal">Short Low Nasal</string>
+    <string name="syllable_type_short_high_nasal">Short High Nasal</string>
+    <string name="syllable_type_long_low">Long Low</string>
+    <string name="syllable_type_long_high">Long High</string>
+    <string name="syllable_type_long_low_nasal">Long Low Nasal</string>
+    <string name="syllable_type_long_high_nasal">Long High Nasal</string>
+    <string name="syllable_type_short_low_with_glottal_stop">Short Low with Glottal Stop</string>
+    <string name="syllable_type_short_high_with_glottal_stop">Short High with Glottal Stop</string>
+    <string name="syllable_type_short_low_nasal_with_glottal_stop">Short Low Nasal with Glottal Stop</string>
+    <string name="syllable_type_short_high_nasal_with_glottal_stop">Short High Nasal with Glottal Stop</string>
+    <string name="syllable_type_long_low_with_glottal_stop">Long Low with Glottal Stop</string>
+    <string name="syllable_type_long_high_with_glottal_stop">Long High with Glottal Stop</string>
+    <string name="syllable_type_long_low_nasal_with_glottal_stop">Long Low Nasal with Glottal Stop</string>
+    <string name="syllable_type_long_high_nasal_with_glottal_stop">Long High Nasal with Glottal Stop</string>
+    <string name="syllable_type_falling_tone">Falling Tone</string>
+    <string name="syllable_type_rising_tone">Rising Tone</string>
+    <string name="syllable_type_diphthongs">Diphthongs</string>
 </resources>

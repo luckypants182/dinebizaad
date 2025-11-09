@@ -45,7 +45,7 @@ fun LetterCard(
                 indication = null,
                 interactionSource = remember { MutableInteractionSource() }
             ) {
-                letter.femaleVoice?.let { soundId ->
+                letter.navajoSound?.let { soundId ->
                     try {
                         onPlayClicked(letter.id)
                         val mediaPlayer = MediaPlayer.create(context, soundId)

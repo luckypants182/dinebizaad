@@ -179,7 +179,7 @@ fun FlashcardButtons(
 @Composable
 fun FlashcardPreviewDark() {
     DineBizaadTheme {
-        val letter = Letter(id = 1, navajoLetter = "33", null, null, LetterType.VOWEL, "naad33'", "corn")
+        val letter = Letter(id = 1, navajoLetter = "33", "naad33", "corn", LetterType.VOWEL)
         Flashcard(
             letter = letter,
             onPreviousClick = {},
