@@ -110,7 +110,7 @@ private fun SectionHeader(
     ) {
         Text(
             text = sectionTitle,
-            fontSize = AppConstants.defaultSectionFontSize,
+            style = MaterialTheme.typography.headlineSmall,
             fontFamily = AppConstants.defaultEnglishFontFamily,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f)

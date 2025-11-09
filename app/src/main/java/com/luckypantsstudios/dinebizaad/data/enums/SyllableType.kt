@@ -15,11 +15,9 @@ enum class SyllableType {
     SHORT_LOW_WITH_GLOTTAL_STOP,
     SHORT_HIGH_WITH_GLOTTAL_STOP,
     SHORT_LOW_NASAL_WITH_GLOTTAL_STOP,
-    SHORT_HIGH_NASAL_WITH_GLOTTAL_STOP,
     LONG_LOW_WITH_GLOTTAL_STOP,
     LONG_HIGH_WITH_GLOTTAL_STOP,
     LONG_LOW_NASAL_WITH_GLOTTAL_STOP,
-    LONG_HIGH_NASAL_WITH_GLOTTAL_STOP,
     FALLING_TONE,
     RISING_TONE,
     DIPHTHONGS;
@@ -37,11 +35,9 @@ enum class SyllableType {
             SHORT_LOW_WITH_GLOTTAL_STOP -> context.getString(R.string.syllable_type_short_low_with_glottal_stop)
             SHORT_HIGH_WITH_GLOTTAL_STOP -> context.getString(R.string.syllable_type_short_high_with_glottal_stop)
             SHORT_LOW_NASAL_WITH_GLOTTAL_STOP -> context.getString(R.string.syllable_type_short_low_nasal_with_glottal_stop)
-            SHORT_HIGH_NASAL_WITH_GLOTTAL_STOP -> context.getString(R.string.syllable_type_short_high_nasal_with_glottal_stop)
             LONG_LOW_WITH_GLOTTAL_STOP -> context.getString(R.string.syllable_type_long_low_with_glottal_stop)
             LONG_HIGH_WITH_GLOTTAL_STOP -> context.getString(R.string.syllable_type_long_high_with_glottal_stop)
             LONG_LOW_NASAL_WITH_GLOTTAL_STOP -> context.getString(R.string.syllable_type_long_low_nasal_with_glottal_stop)
-            LONG_HIGH_NASAL_WITH_GLOTTAL_STOP -> context.getString(R.string.syllable_type_long_high_nasal_with_glottal_stop)
             FALLING_TONE -> context.getString(R.string.syllable_type_falling_tone)
             RISING_TONE -> context.getString(R.string.syllable_type_rising_tone)
             DIPHTHONGS -> context.getString(R.string.syllable_type_diphthongs)
