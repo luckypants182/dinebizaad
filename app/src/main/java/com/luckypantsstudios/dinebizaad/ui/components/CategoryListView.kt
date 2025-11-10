@@ -16,17 +16,12 @@ import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.automirrored.filled.KeyboardArrowRight
-import androidx.compose.material.icons.filled.KeyboardArrowDown
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.mutableStateMapOf
-import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
@@ -45,13 +40,6 @@ fun CategoryListView(
 ) {
     val categories = CategoryDataProvider.getCategories()
     val groupedCategories = categories.groupBy { it.section }
-    val expandedSections = remember {
-        mutableStateMapOf<Any, Boolean>().apply {
-            groupedCategories.keys.forEach { key ->
-                this[key] = true
-            }
-        }
-    }
 
     LazyColumn(
         modifier = Modifier
@@ -60,34 +48,27 @@ fun CategoryListView(
     ) {
         groupedCategories.forEach { (section, categoriesInSection) ->
             item {
-                SectionHeader(
-                    sectionTitle = stringResource(section.displayName),
-                    isExpanded = expandedSections[section] ?: false,
-                    onToggle = {
-                        expandedSections[section] = !(expandedSections[section] ?: false)
-                    }
-                )
+                SectionHeader(sectionTitle = stringResource(section.displayName))
             }
-            if (expandedSections[section] == true) {
-                items(categoriesInSection) { category ->
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .clickable {
-                                onCategoryClick(category)
-                            },
-                        colors = CardDefaults.cardColors(
-                            containerColor = MaterialTheme.colorScheme.tertiary
-                        )
+
+            items(categoriesInSection) { category ->
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable {
+                            onCategoryClick(category)
+                        },
+                    colors = CardDefaults.cardColors(
+                        containerColor = MaterialTheme.colorScheme.tertiary
+                    )
+                ) {
+                    Row(
+                        modifier = Modifier.padding(5.dp),
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Row(
-                            modifier = Modifier.padding(5.dp),
-                            verticalAlignment = Alignment.CenterVertically
-                        ) {
-                            CategoryIcon(category = category)
-                            Spacer(modifier = Modifier.width(12.dp))
-                            CategoryContent(category = category)
-                        }
+                        CategoryIcon(category = category)
+                        Spacer(modifier = Modifier.width(12.dp))
+                        CategoryContent(category = category)
                     }
                 }
             }
@@ -96,15 +77,10 @@ fun CategoryListView(
 }
 
 @Composable
-private fun SectionHeader(
-    sectionTitle: String,
-    isExpanded: Boolean,
-    onToggle: () -> Unit
-) {
+private fun SectionHeader(sectionTitle: String) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
-            .clickable { onToggle() }
             .padding(vertical = 8.dp, horizontal = 5.dp),
         verticalAlignment = Alignment.CenterVertically
     ) {
@@ -114,11 +90,6 @@ private fun SectionHeader(
             fontFamily = AppConstants.defaultEnglishFontFamily,
             color = MaterialTheme.colorScheme.onSurface,
             modifier = Modifier.weight(1f)
-        )
-        Icon(
-            imageVector = if (isExpanded) Icons.Default.KeyboardArrowDown else Icons.AutoMirrored.Filled.KeyboardArrowRight,
-            contentDescription = if (isExpanded) "Collapse section" else "Expand section",
-            tint = MaterialTheme.colorScheme.onSurface
         )
     }
 }

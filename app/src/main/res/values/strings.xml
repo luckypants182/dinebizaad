@@ -10,19 +10,26 @@
     <string name="back_button_description">Back</string>
 
     <!-- Category Title Strings -->
+    <string name="category_introduction_navajo_sound">Introduction to Navajo Sounds</string>
     <string name="category_alphabets">Alphabets</string>
     <string name="category_consonants">Consonants</string>
     <string name="category_vowels">Vowels</string>
-    <string name="category_flashcards">Flashcards</string>
     <string name="category_numbers">Numbers</string>
+    <string name="category_money">Money</string>
     <string name="category_colors">Colors</string>
+    <string name="category_shapes">Shapes</string>
+
+    <string name="category_review">Review</string>
+    <string name="category_quiz">Quiz</string>
 
     <!-- Category Description Strings -->
     <string name="category_alphabets_desc">Learn Navajo alphabet</string>
     <string name="category_consonants_desc">Practice consonant sounds</string>
     <string name="category_vowels_desc">Master vowel pronunciation</string>
-    <string name="category_numbers_desc">Count in Navajo</string>
+    <string name="category_numbers_desc">Count numbers in Navajo</string>
+    <string name="category_money_desc">Count money in Navajo</string>
     <string name="category_colors_desc">Learn color words</string>
+    <string name="category_shapes_desc">Learn shape words</string>
 
     <!-- Category Icon Strings -->
     <string name="category_alphabets_icon">ABC</string>
@@ -31,7 +38,7 @@
     <string name="category_numbers_icon">123</string>
 
     <!-- Section Title Strings -->
-    <string name="section_pronunciation">Lesson 1 - Pronunciation</string>
+    <string name="section_alphabets_and_sounds">Lesson 1 - Alphabets &amp; Sounds</string>
     <string name="section_numbers_and_counting">Lesson 2 - Numbers &amp; Counting</string>
     <string name="section_colors_and_shapes">Lesson 3 - Colors &amp; Shapes</string>
 
