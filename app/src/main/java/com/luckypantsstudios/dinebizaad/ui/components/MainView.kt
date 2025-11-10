@@ -44,7 +44,7 @@ fun MainView(
                     if (category.categoryType == CategoryType.VOWELS) {
                         navController.navigate(VowelsView)
                     }
-                    if (category.categoryType == CategoryType.SOUNDS_REVIEW){
+                    if (category.categoryType == CategoryType.SOUNDS_REVIEW) {
                         navController.navigate(FlashcardsView)
                     }
                     if (category.categoryType == CategoryType.NUMBERS) {
