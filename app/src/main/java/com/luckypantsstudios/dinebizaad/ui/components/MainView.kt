@@ -51,7 +51,7 @@ fun MainView(
                     if (category.categoryType == CategoryType.NUMBERS) {
                         navController.navigate(NumbersView)
                     }
-                    if(category.categoryType == CategoryType.COLORS) {
+                    if (category.categoryType == CategoryType.COLORS) {
                         navController.navigate(ColorsView)
                     }
                 }
