@@ -17,6 +17,7 @@ import com.luckypantsstudios.dinebizaad.navigation.ConsonantsView
 import com.luckypantsstudios.dinebizaad.navigation.VowelsView
 import com.luckypantsstudios.dinebizaad.navigation.FlashcardsView
 import com.luckypantsstudios.dinebizaad.navigation.NumbersView
+import com.luckypantsstudios.dinebizaad.navigation.SoundsIntroductionView
 import com.luckypantsstudios.dinebizaad.ui.components.shared.AppBackground
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
@@ -35,6 +36,9 @@ fun MainView(
                     .padding(top = AppConstants.defaultTopPadding, start = 8.dp, end = 4.dp)
             ) {
                 CategoryListView { category ->
+                    if (category.categoryType == CategoryType.SOUNDS_INTRODUCTION) {
+                        navController.navigate(SoundsIntroductionView)
+                    }
                     if (category.categoryType == CategoryType.ALPHABETS) {
                         navController.navigate(AlphabetsView)
                     }

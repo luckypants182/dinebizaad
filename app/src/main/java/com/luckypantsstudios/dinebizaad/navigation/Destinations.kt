@@ -6,6 +6,9 @@ import kotlinx.serialization.Serializable
 object MainView
 
 @Serializable
+object SoundsIntroductionView
+
+@Serializable
 object AlphabetsView
 
 @Serializable

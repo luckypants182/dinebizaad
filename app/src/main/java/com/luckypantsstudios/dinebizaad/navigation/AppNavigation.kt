@@ -10,6 +10,7 @@ import com.luckypantsstudios.dinebizaad.data.letter.LetterDataProvider
 import com.luckypantsstudios.dinebizaad.data.word.WordDataProvider
 import com.luckypantsstudios.dinebizaad.ui.components.letter.LettersView
 import com.luckypantsstudios.dinebizaad.ui.components.MainView
+import com.luckypantsstudios.dinebizaad.ui.components.SoundsIntroductionView
 import com.luckypantsstudios.dinebizaad.ui.components.number.NumbersView
 import com.luckypantsstudios.dinebizaad.ui.components.flashcard.FlashcardView
 
@@ -22,6 +23,11 @@ fun AppNavigation() {
     ) {
         composable<MainView> {
             MainView(navController = navController)
+        }
+        composable<SoundsIntroductionView> {
+            SoundsIntroductionView(
+                navController = navController
+            )
         }
         composable<AlphabetsView> {
             LettersView(
