@@ -19,3 +19,6 @@ object FlashcardsView
 
 @Serializable
 object NumbersView
+
+@Serializable
+object ColorsView

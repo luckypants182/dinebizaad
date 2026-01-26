@@ -55,6 +55,9 @@
     <!-- Numbers View Strings -->
     <string name="numbers_view_title">Numbers</string>
 
+    <!-- Colors View Strings -->
+    <string name="colors_view_title">Colors</string>
+
     <!-- Letter List View Strings -->
     <string name="no_letters_available">No letters available</string>
     <string name="check_back_later">Check back later for new content</string>
