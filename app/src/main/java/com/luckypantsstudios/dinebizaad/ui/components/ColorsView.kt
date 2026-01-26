@@ -1,4 +1,4 @@
-package com.luckypantsstudios.dinebizaad.ui.components.number
+package com.luckypantsstudios.dinebizaad.ui.components
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Column
@@ -13,16 +13,17 @@ import androidx.navigation.NavController
 import androidx.navigation.compose.rememberNavController
 import com.luckypantsstudios.dinebizaad.R
 import com.luckypantsstudios.dinebizaad.data.word.Word
+import com.luckypantsstudios.dinebizaad.ui.components.word.WordListView
 import com.luckypantsstudios.dinebizaad.ui.components.shared.AppBackground
 import com.luckypantsstudios.dinebizaad.ui.components.shared.Toolbar
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @Composable
-fun NumbersView(
+fun ColorsView(
     navController: NavController,
     title: String,
-    numbers: List<Word>,
-    content: @Composable (List<Word>) -> Unit = { NumbersListView(it) }
+    colors: List<Word>,
+    content: @Composable (List<Word>) -> Unit = { WordListView(it) }
 ) {
     AppBackground {
         Scaffold(
@@ -39,7 +40,7 @@ fun NumbersView(
             Column(
                 modifier = Modifier.padding(innerPadding)
             ) {
-                content(numbers)
+                content(colors)
             }
         }
     }
@@ -50,17 +51,17 @@ fun NumbersView(
     uiMode = Configuration.UI_MODE_NIGHT_YES
 )
 @Composable
-fun NumbersViewPreviewDark() {
+fun ColorsViewPreviewDark() {
     DineBizaadTheme {
-        val numbers = listOf(
-            Word(id = 1, word = "1", navajoWord = "t'11[a'7"),
-            Word(id = 2, word = "2", navajoWord = "naaki"),
-            Word(id = 3, word = "3", navajoWord = "t11'")
+        val colors = listOf(
+            Word(id = 1, word = "Red", navajoWord = "[ich77"),
+            Word(id = 2, word = "Black", navajoWord = "[izhin"),
+            Word(id = 3, word = "Yellow", navajoWord = "[itso")
         )
-        NumbersView(
+        ColorsView(
             navController = rememberNavController(),
-            title = stringResource(R.string.numbers_view_title),
-            numbers = numbers
+            title = stringResource(R.string.colors_view_title),
+            colors = colors
         )
     }
 }

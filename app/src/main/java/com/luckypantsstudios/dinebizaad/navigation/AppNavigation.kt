@@ -10,7 +10,8 @@ import com.luckypantsstudios.dinebizaad.data.letter.LetterDataProvider
 import com.luckypantsstudios.dinebizaad.data.word.WordDataProvider
 import com.luckypantsstudios.dinebizaad.ui.components.letter.LettersView
 import com.luckypantsstudios.dinebizaad.ui.components.MainView
-import com.luckypantsstudios.dinebizaad.ui.components.number.NumbersView
+import com.luckypantsstudios.dinebizaad.ui.components.ColorsView
+import com.luckypantsstudios.dinebizaad.ui.components.NumbersView
 import com.luckypantsstudios.dinebizaad.ui.components.flashcard.FlashcardView
 
 @Composable
@@ -55,6 +56,13 @@ fun AppNavigation() {
                 navController = navController,
                 title = stringResource(R.string.numbers_view_title),
                 numbers = WordDataProvider.getOneThroughThirty()
+            )
+        }
+        composable<ColorsView> {
+            ColorsView(
+                navController = navController,
+                title = stringResource(R.string.colors_view_title),
+                colors = WordDataProvider.getColors()
             )
         }
     }

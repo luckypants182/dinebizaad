@@ -13,6 +13,7 @@ import androidx.navigation.compose.rememberNavController
 import com.luckypantsstudios.dinebizaad.constants.AppConstants
 import com.luckypantsstudios.dinebizaad.data.enums.CategoryType
 import com.luckypantsstudios.dinebizaad.navigation.AlphabetsView
+import com.luckypantsstudios.dinebizaad.navigation.ColorsView
 import com.luckypantsstudios.dinebizaad.navigation.ConsonantsView
 import com.luckypantsstudios.dinebizaad.navigation.VowelsView
 import com.luckypantsstudios.dinebizaad.navigation.FlashcardsView
@@ -49,6 +50,9 @@ fun MainView(
                     }
                     if (category.categoryType == CategoryType.NUMBERS) {
                         navController.navigate(NumbersView)
+                    }
+                    if(category.categoryType == CategoryType.COLORS) {
+                        navController.navigate(ColorsView)
                     }
                 }
             }

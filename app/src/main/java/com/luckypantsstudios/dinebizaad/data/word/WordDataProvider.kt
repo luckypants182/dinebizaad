@@ -35,4 +35,18 @@ object WordDataProvider {
         Word(id = 29, word = "29", navajoWord = "naad88nn1h1st'47"),
         Word(id = 30, word = "30", navajoWord = "t1diin"),
     )
+
+    fun getColors() = listOf (
+        Word(id = 1, word = "Red", navajoWord = "[ich77"),
+        Word(id = 2, word = "Black", navajoWord = "[izhin"),
+        Word(id = 3, word = "Yellow", navajoWord = "[itso"),
+        Word(id = 4, word = "White", navajoWord = "[igai"),
+        Word(id = 5, word = "Orange", navajoWord = "[itsxo"),
+        Word(id = 6, word = "Gray", navajoWord = "[ib1"),
+        Word(id = 7, word = "Brown", navajoWord = "deb4[ch7'7"),
+        Word(id = 8, word = "Pink", navajoWord = "dinilch77'"),
+        Word(id = 9, word = "Blue", navajoWord = "y1go doot['izh"),
+        Word(id = 10, word = "Green", navajoWord = "t1t['idgo doot['izh"),
+        Word(id = 11, word = "Purple", navajoWord = "ts4d7d44h")
+    )
 }

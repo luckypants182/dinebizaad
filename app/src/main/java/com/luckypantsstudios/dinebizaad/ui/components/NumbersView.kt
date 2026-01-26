@@ -1,0 +1,67 @@
+package com.luckypantsstudios.dinebizaad.ui.components
+
+import android.content.res.Configuration
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.Scaffold
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.tooling.preview.Preview
+import androidx.navigation.NavController
+import androidx.navigation.compose.rememberNavController
+import com.luckypantsstudios.dinebizaad.R
+import com.luckypantsstudios.dinebizaad.data.word.Word
+import com.luckypantsstudios.dinebizaad.ui.components.word.WordListView
+import com.luckypantsstudios.dinebizaad.ui.components.shared.AppBackground
+import com.luckypantsstudios.dinebizaad.ui.components.shared.Toolbar
+import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
+
+@Composable
+fun NumbersView(
+    navController: NavController,
+    title: String,
+    numbers: List<Word>,
+    content: @Composable (List<Word>) -> Unit = { WordListView(it) }
+) {
+    AppBackground {
+        Scaffold(
+            modifier = Modifier.fillMaxSize(),
+            topBar = {
+                Toolbar(
+                    title = title,
+                    onBackClick = {
+                        navController.popBackStack()
+                    }
+                )
+            }
+        ) { innerPadding ->
+            Column(
+                modifier = Modifier.padding(innerPadding)
+            ) {
+                content(numbers)
+            }
+        }
+    }
+}
+
+@Preview(
+    showBackground = true,
+    uiMode = Configuration.UI_MODE_NIGHT_YES
+)
+@Composable
+fun NumbersViewPreviewDark() {
+    DineBizaadTheme {
+        val numbers = listOf(
+            Word(id = 1, word = "1", navajoWord = "t'11[a'7"),
+            Word(id = 2, word = "2", navajoWord = "naaki"),
+            Word(id = 3, word = "3", navajoWord = "t11'")
+        )
+        NumbersView(
+            navController = rememberNavController(),
+            title = stringResource(R.string.numbers_view_title),
+            numbers = numbers
+        )
+    }
+}

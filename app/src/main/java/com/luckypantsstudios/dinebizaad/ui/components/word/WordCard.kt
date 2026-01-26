@@ -1,4 +1,4 @@
-package com.luckypantsstudios.dinebizaad.ui.components.number
+package com.luckypantsstudios.dinebizaad.ui.components.word
 
 import android.content.res.Configuration
 import android.media.MediaPlayer
@@ -25,8 +25,8 @@ import com.luckypantsstudios.dinebizaad.constants.AppConstants
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @Composable
-fun NumberCard(
-    number: Word,
+fun WordCard(
+    word: Word,
     isPlaying: Boolean,
     onPlayClicked: (Int) -> Unit,
     onPlayCompleted: () -> Unit
@@ -40,9 +40,9 @@ fun NumberCard(
                 indication = null,
                 interactionSource = remember { MutableInteractionSource() }
             ){
-                number.navajoSound?.let { soundId ->
+                word.navajoSound?.let { soundId ->
                     try {
-                        onPlayClicked(number.id)
+                        onPlayClicked(word.id)
                         val mediaPlayer = MediaPlayer.create(context, soundId)
                         if (mediaPlayer == null) {
                             onPlayCompleted()
@@ -73,12 +73,12 @@ fun NumberCard(
         ),
         elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
     ) {
-        NumberText(number = number)
+        WordText(word = word)
     }
 }
 
 @Composable
-fun NumberText(number: Word) {
+fun WordText(word: Word) {
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -86,13 +86,13 @@ fun NumberText(number: Word) {
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
-            text = number.word + " - ",
+            text = word.word + " - ",
             fontSize = AppConstants.defaultFontSize,
             fontFamily = AppConstants.defaultEnglishFontFamily,
             color = MaterialTheme.colorScheme.onSurface
         )
         Text(
-            text = number.navajoWord,
+            text = word.navajoWord,
             fontSize = AppConstants.defaultFontSize,
             fontFamily = AppConstants.defaultFontFamily,
             color = MaterialTheme.colorScheme.onSurface
@@ -108,7 +108,7 @@ fun NumberText(number: Word) {
 fun LetterCardViewPreviewDark() {
     DineBizaadTheme {
         val word = Word(id = 1, word = "1", navajoWord = "t'11[a'7")
-        NumberCard(
+        WordCard(
             word,
             isPlaying = false,
             onPlayClicked = {},

@@ -1,4 +1,4 @@
-package com.luckypantsstudios.dinebizaad.ui.components.number
+package com.luckypantsstudios.dinebizaad.ui.components.word
 
 import android.content.res.Configuration
 import androidx.compose.foundation.layout.Arrangement
@@ -19,7 +19,7 @@ import com.luckypantsstudios.dinebizaad.data.word.WordDataProvider
 import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @Composable
-fun NumbersListView(numbers: List<Word>) {
+fun WordListView(words: List<Word>) {
     var playingNumberId by remember { mutableStateOf<Int?>(null) }
 
     LazyColumn(
@@ -27,9 +27,9 @@ fun NumbersListView(numbers: List<Word>) {
             .padding(AppConstants.defaultTopPadding),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        items(numbers) { number ->
-            NumberCard(
-                number = number,
+        items(words) { number ->
+            WordCard(
+                word = number,
                 isPlaying = playingNumberId == number.id,
                 onPlayClicked = { letterId ->
                     playingNumberId = letterId
@@ -47,9 +47,9 @@ fun NumbersListView(numbers: List<Word>) {
     uiMode = Configuration.UI_MODE_NIGHT_YES
 )
 @Composable
-fun NumbersListViewPreviewDark() {
+fun WordListViewPreviewDark() {
     DineBizaadTheme {
         val numbers: List<Word> = WordDataProvider.getOneThroughThirty()
-        NumbersListView(numbers = numbers)
+        WordListView(words = numbers)
     }
 }
