@@ -20,22 +20,22 @@ import com.luckypantsstudios.dinebizaad.ui.theme.DineBizaadTheme
 
 @Composable
 fun WordListView(words: List<Word>) {
-    var playingNumberId by remember { mutableStateOf<Int?>(null) }
+    var playingWordId by remember { mutableStateOf<Int?>(null) }
 
     LazyColumn(
         modifier = Modifier
             .padding(AppConstants.defaultTopPadding),
         verticalArrangement = Arrangement.spacedBy(10.dp)
     ) {
-        items(words) { number ->
+        items(words) { word ->
             WordCard(
-                word = number,
-                isPlaying = playingNumberId == number.id,
-                onPlayClicked = { letterId ->
-                    playingNumberId = letterId
+                word = word,
+                isPlaying = playingWordId == word.id,
+                onPlayClicked = { wordId ->
+                    playingWordId = wordId
                 },
                 onPlayCompleted = {
-                    playingNumberId = null
+                    playingWordId = null
                 }
             )
         }
@@ -49,7 +49,7 @@ fun WordListView(words: List<Word>) {
 @Composable
 fun WordListViewPreviewDark() {
     DineBizaadTheme {
-        val numbers: List<Word> = WordDataProvider.getOneThroughThirty()
-        WordListView(words = numbers)
+        val words: List<Word> = WordDataProvider.getOneThroughThirty()
+        WordListView(words = words)
     }
 }

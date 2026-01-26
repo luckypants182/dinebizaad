@@ -105,7 +105,7 @@ fun WordText(word: Word) {
     uiMode = Configuration.UI_MODE_NIGHT_YES
 )
 @Composable
-fun LetterCardViewPreviewDark() {
+fun WordCardViewPreviewDark() {
     DineBizaadTheme {
         val word = Word(id = 1, word = "1", navajoWord = "t'11[a'7")
         WordCard(
