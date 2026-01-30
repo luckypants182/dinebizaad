@@ -62,6 +62,6 @@ object WordDataProvider {
         Word(id = 9, word = "Octagon", navajoWord = "tseeb77'g00 adeez'1"),
         Word(id = 10, word = "Oval", navajoWord = "n1zb2sgo heeneez"),
         Word(id = 11, word = "Cone", navajoWord = "n7yizgo heets'00z"),
-        Word(id = 12, word = "Pryamid", navajoWord = "dik'32go heets'00z"),
+        Word(id = 12, word = "Pyramid", navajoWord = "dik'32go heets'00z"),
     )
 }
