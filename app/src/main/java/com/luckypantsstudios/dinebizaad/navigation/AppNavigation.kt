@@ -12,6 +12,7 @@ import com.luckypantsstudios.dinebizaad.ui.components.letter.LettersView
 import com.luckypantsstudios.dinebizaad.ui.components.MainView
 import com.luckypantsstudios.dinebizaad.ui.components.ColorsView
 import com.luckypantsstudios.dinebizaad.ui.components.NumbersView
+import com.luckypantsstudios.dinebizaad.ui.components.ShapesView
 import com.luckypantsstudios.dinebizaad.ui.components.flashcard.FlashcardView
 
 @Composable
@@ -63,6 +64,13 @@ fun AppNavigation() {
                 navController = navController,
                 title = stringResource(R.string.colors_view_title),
                 colors = WordDataProvider.getColors()
+            )
+        }
+        composable<ShapesView> {
+            ShapesView(
+                navController = navController,
+                title = stringResource(R.string.shapes_view_title),
+                shapes = WordDataProvider.getShapes()
             )
         }
     }

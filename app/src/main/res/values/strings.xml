@@ -58,6 +58,9 @@
     <!-- Colors View Strings -->
     <string name="colors_view_title">Colors</string>
 
+    <!-- Shapes View Strings -->
+    <string name="shapes_view_title">Shapes</string>
+
     <!-- Letter List View Strings -->
     <string name="no_letters_available">No letters available</string>
     <string name="check_back_later">Check back later for new content</string>
