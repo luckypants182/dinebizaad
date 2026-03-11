@@ -22,3 +22,6 @@ object NumbersView
 
 @Serializable
 object ColorsView
+
+@Serializable
+object ShapesView

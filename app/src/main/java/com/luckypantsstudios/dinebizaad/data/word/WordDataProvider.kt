@@ -33,9 +33,8 @@ object WordDataProvider {
         Word(id = 27, word = "27", navajoWord = "naad88ntsosts'id"),
         Word(id = 28, word = "28", navajoWord = "naad88ntseeb77"),
         Word(id = 29, word = "29", navajoWord = "naad88nn1h1st'47"),
-        Word(id = 30, word = "30", navajoWord = "t1diin"),
+        Word(id = 30, word = "30", navajoWord = "t1diin")
     )
-
     fun getColors() = listOf (
         Word(id = 1, word = "Red", navajoWord = "[ich77"),
         Word(id = 2, word = "Black", navajoWord = "[izhin"),
@@ -48,5 +47,20 @@ object WordDataProvider {
         Word(id = 9, word = "Blue", navajoWord = "y1go doot['izh"),
         Word(id = 10, word = "Green", navajoWord = "t1t['idgo doot['izh"),
         Word(id = 11, word = "Purple", navajoWord = "ts4d7d44h")
+    )
+
+    fun getShapes() = listOf(
+        Word(id = 1, word = "Circle", navajoWord = "n1zb2s"),
+        Word(id = 2, word = "Sphere", navajoWord = "n7maz"),
+        Word(id = 3, word = "Square", navajoWord = "dik'3"),
+        Word(id = 4, word = "Rectangle", navajoWord = "dik'32go heeheez"),
+        Word(id = 5, word = "Cylinder", navajoWord = "n7yiz"),
+        Word(id = 6, word = "Triangle", navajoWord = "t11'g00 adeez'1"),
+        Word(id = 7, word = "Pentagon", navajoWord = "ashdla'g00 adeez'1"),
+        Word(id = 8, word = "Hexagon", navajoWord = "hast33g00 adeez'1"),
+        Word(id = 9, word = "Octagon", navajoWord = "tseeb77'g00 adeez'1"),
+        Word(id = 10, word = "Oval", navajoWord = "n1zb2sgo heeneez"),
+        Word(id = 11, word = "Cone", navajoWord = "n7yizgo heets'00z"),
+        Word(id = 12, word = "Pyramid", navajoWord = "dik'32go heets'00z")
     )
 }
